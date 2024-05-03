@@ -1,15 +1,15 @@
-import { useRef, useState, FormEventHandler } from 'react';
-import DangerButton from '@/Components/DangerButton';
-import InputError from '@/Components/InputError';
-import InputLabel from '@/Components/InputLabel';
-import Modal from '@/Components/Modal';
-import SecondaryButton from '@/Components/SecondaryButton';
-import TextInput from '@/Components/TextInput';
-import { useForm } from '@inertiajs/react';
+import { useRef, useState, FormEventHandler } from 'react'
+import DangerButton from '@/Components/DangerButton'
+import InputError from '@/Components/InputError'
+import InputLabel from '@/Components/InputLabel'
+import Modal from '@/Components/Modal'
+import SecondaryButton from '@/Components/SecondaryButton'
+import TextInput from '@/Components/TextInput'
+import { useForm } from '@inertiajs/react'
 
 export default function DeleteUserForm({ className = '' }: { className?: string }) {
-    const [confirmingUserDeletion, setConfirmingUserDeletion] = useState(false);
-    const passwordInput = useRef<HTMLInputElement>(null);
+    const [confirmingUserDeletion, setConfirmingUserDeletion] = useState(false)
+    const passwordInput = useRef<HTMLInputElement>(null)
 
     const {
         data,
@@ -17,31 +17,31 @@ export default function DeleteUserForm({ className = '' }: { className?: string 
         delete: destroy,
         processing,
         reset,
-        errors,
+        errors
     } = useForm({
-        password: '',
-    });
+        password: ''
+    })
 
     const confirmUserDeletion = () => {
-        setConfirmingUserDeletion(true);
-    };
+        setConfirmingUserDeletion(true)
+    }
 
     const deleteUser: FormEventHandler = (e) => {
-        e.preventDefault();
+        e.preventDefault()
 
         destroy(route('profile.destroy'), {
             preserveScroll: true,
             onSuccess: () => closeModal(),
             onError: () => passwordInput.current?.focus(),
-            onFinish: () => reset(),
-        });
-    };
+            onFinish: () => reset()
+        })
+    }
 
     const closeModal = () => {
-        setConfirmingUserDeletion(false);
+        setConfirmingUserDeletion(false)
 
-        reset();
-    };
+        reset()
+    }
 
     return (
         <section className={`space-y-6 ${className}`}>
@@ -58,9 +58,7 @@ export default function DeleteUserForm({ className = '' }: { className?: string 
 
             <Modal show={confirmingUserDeletion} onClose={closeModal}>
                 <form onSubmit={deleteUser} className="p-6">
-                    <h2 className="text-lg font-medium text-gray-900">
-                        Are you sure you want to delete your account?
-                    </h2>
+                    <h2 className="text-lg font-medium text-gray-900">Are you sure you want to delete your account?</h2>
 
                     <p className="mt-1 text-sm text-gray-600">
                         Once your account is deleted, all of its resources and data will be permanently deleted. Please
@@ -95,5 +93,5 @@ export default function DeleteUserForm({ className = '' }: { className?: string 
                 </form>
             </Modal>
         </section>
-    );
+    )
 }

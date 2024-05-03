@@ -1,0 +1,62 @@
+root: true
+parser: '@typescript-eslint/parser'
+parserOptions:
+    ecmaVersion: 2020
+    sourceType: module
+    ecmaFeatures:
+        jsx: true
+env:
+    browser: true
+    node: true
+    es6: true
+settings:
+    react:
+        version: detect
+    import/resolver:
+        node:
+            extensions:
+                - .ts
+                - .tsx
+plugins:
+    - '@typescript-eslint'
+    - prettier
+    - react
+    - react-hooks
+extends:
+    - 'plugin:@typescript-eslint/recommended'
+    - prettier
+    - 'plugin:prettier/recommended'
+    - 'plugin:react-hooks/recommended'
+rules:
+    no-unused-vars: 'off'
+    '@typescript-eslint/no-unused-vars':
+        - warn
+        - argsIgnorePattern: ^_
+    '@typescript-eslint/no-explicit-any': error
+    react/react-in-jsx-scope: 'off'
+    react/function-component-definition: 'off'
+    react/jsx-filename-extension:
+        - 1
+        - extensions:
+              - .ts
+              - .tsx
+              - .js
+              - .jsx
+    react/require-default-props: 'off'
+    react/jsx-props-no-spreading: 'off'
+    react/jsx-curly-brace-presence: 'off'
+    no-nested-ternary: 'off'
+    prettier/prettier:
+        - error
+        - printWidth: 120
+    max-len:
+        - error
+        - code: 120
+          tabWidth: 4
+          ignoreComments: true
+          ignoreTrailingComments: true
+          ignoreUrls: true
+          ignoreStrings: true
+    no-use-before-define: 0
+    no-shadow: 'off'
+    '@typescript-eslint/no-shadow': ['error']

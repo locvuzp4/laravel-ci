@@ -1,10 +1,11 @@
-import { AxiosInstance } from 'axios';
-import { route as ziggyRoute } from 'ziggy-js';
+/* eslint-disable no-var */
+import { AxiosInstance } from 'axios'
+import { route as ziggyRoute } from 'ziggy-js'
 
 declare global {
     interface Window {
-        axios: AxiosInstance;
+        axios: AxiosInstance
     }
 
-    var route: typeof ziggyRoute;
+    var route: typeof ziggyRoute
 }

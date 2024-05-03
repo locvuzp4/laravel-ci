@@ -1,40 +1,40 @@
-import { useRef, FormEventHandler } from 'react';
-import InputError from '@/Components/InputError';
-import InputLabel from '@/Components/InputLabel';
-import PrimaryButton from '@/Components/PrimaryButton';
-import TextInput from '@/Components/TextInput';
-import { useForm } from '@inertiajs/react';
-import { Transition } from '@headlessui/react';
+import { useRef, FormEventHandler } from 'react'
+import InputError from '@/Components/InputError'
+import InputLabel from '@/Components/InputLabel'
+import PrimaryButton from '@/Components/PrimaryButton'
+import TextInput from '@/Components/TextInput'
+import { useForm } from '@inertiajs/react'
+import { Transition } from '@headlessui/react'
 
 export default function UpdatePasswordForm({ className = '' }: { className?: string }) {
-    const passwordInput = useRef<HTMLInputElement>(null);
-    const currentPasswordInput = useRef<HTMLInputElement>(null);
+    const passwordInput = useRef<HTMLInputElement>(null)
+    const currentPasswordInput = useRef<HTMLInputElement>(null)
 
     const { data, setData, errors, put, reset, processing, recentlySuccessful } = useForm({
         current_password: '',
         password: '',
-        password_confirmation: '',
-    });
+        password_confirmation: ''
+    })
 
     const updatePassword: FormEventHandler = (e) => {
-        e.preventDefault();
+        e.preventDefault()
 
         put(route('password.update'), {
             preserveScroll: true,
             onSuccess: () => reset(),
-            onError: (errors) => {
-                if (errors.password) {
-                    reset('password', 'password_confirmation');
-                    passwordInput.current?.focus();
+            onError: (apiErrors) => {
+                if (apiErrors.password) {
+                    reset('password', 'password_confirmation')
+                    passwordInput.current?.focus()
                 }
 
-                if (errors.current_password) {
-                    reset('current_password');
-                    currentPasswordInput.current?.focus();
+                if (apiErrors.current_password) {
+                    reset('current_password')
+                    currentPasswordInput.current?.focus()
                 }
-            },
-        });
-    };
+            }
+        })
+    }
 
     return (
         <section className={className}>
@@ -109,5 +109,5 @@ export default function UpdatePasswordForm({ className = '' }: { className?: str
                 </div>
             </form>
         </section>
-    );
+    )
 }
