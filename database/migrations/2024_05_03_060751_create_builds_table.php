@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('builds', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('project_id')->references('id')->on('projects');
-            $table->enum('status', ['pending', 'running', 'success', 'failed']);
+            $table->enum('status', ['pending', 'running', 'success', 'failed'])->default('pending');
             $table->time('duration')->nullable();
             $table->timestamp('finished_at')->nullable();
             $table->timestamps();
