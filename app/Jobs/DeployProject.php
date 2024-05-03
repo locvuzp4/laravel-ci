@@ -7,17 +7,23 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use App\Events\DeployMessage;
 
 class DeployProject implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
+    protected $path;
+
+    protected $command;
+
     /**
      * Create a new job instance.
      */
-    public function __construct()
+    public function __construct(string $path, string $command)
     {
-        //
+        $this->path = $path;
+        $this->command = $command;
     }
 
     /**
@@ -25,25 +31,24 @@ class DeployProject implements ShouldQueue
      */
     public function handle(): void
     {
+        \Log::info('Deploying project...');
         $descriptorspec = array(
             0 => array("pipe", "r"),  // stdin
             1 => array("pipe", "w"),  // stdout
             2 => array("pipe", "w")   // stderr
         );
-        chdir('/Users/quanlv/laravel-ci');
+        chdir($this->path);
 
-        $process = proc_open(
-            "
-        composer --version
-        composer update -vvv
-        ",
+        $process = proc_open($this->command,
             $descriptorspec,
             $pipes
         );
 
         if (is_resource($process)) {
             while ($s = fgets($pipes[1])) {
+                \Log::info($s);
                 echo $s;
+                DeployMessage::dispatch($s); // Send message to client
                 flush(); // Flush buffer to display immediately
             }
             fclose($pipes[1]);
