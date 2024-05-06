@@ -16,6 +16,9 @@ Route::get('/', function () {
     ]);
 });
 
+Route::get('/project-detail/{id}', function () {
+    return Inertia::render('ProjectDetail');
+})->name('project.detail');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -26,6 +29,7 @@ Route::middleware('auth')->group(function () {
     Route::prefix('api')->group(function() {
         Route::post('/build', [DeployProjectController::class, 'build'])->name('build');
     });
+
 });
 
 require __DIR__.'/auth.php';
