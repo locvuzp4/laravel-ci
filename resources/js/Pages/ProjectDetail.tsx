@@ -297,28 +297,28 @@ export default function ProductDetail({ auth }: PageProps) {
                                             d="M221.09 64a157.09 157.09 0 10157.09 157.09A157.1 157.1 0 00221.09 64z"
                                             fill="none"
                                             stroke="currentColor"
-                                            stroke-miterlimit="10"
-                                            stroke-width="32"
+                                            strokeMiterlimit="10"
+                                            strokeWidth="32"
                                         ></path>
                                         <path
                                             fill="none"
                                             stroke="currentColor"
-                                            stroke-linecap="round"
-                                            stroke-miterlimit="10"
-                                            stroke-width="32"
+                                            strokeLinecap="round"
+                                            strokeMiterlimit="10"
+                                            strokeWidth="32"
                                             d="M338.29 338.29L448 448"
                                         ></path>
                                     </svg>
                                 </div>
 
                                 <input
-                                    autocorrect="off"
-                                    autocomplete="off"
-                                    spellcheck="false"
+                                    autoCorrect="off"
+                                    autoComplete="off"
+                                    spellCheck="false"
                                     placeholder="Filter..."
                                     type="search"
                                     className="rounded-[.625rem] bg-[rgba(175,175,207,.15)] h-[2.375rem] pl-[2.375rem] w-[100%] border-none focus:ring-0"
-                                    autocapitalize="off"
+                                    autoCapitalize="off"
                                 />
                             </div>
 
@@ -341,17 +341,17 @@ export default function ProductDetail({ auth }: PageProps) {
                                                         ry="210"
                                                         fill="none"
                                                         stroke="rgb(30, 166, 75)"
-                                                        stroke-linecap="round"
-                                                        stroke-miterlimit="10"
-                                                        stroke-width="36"
+                                                        strokeLinecap="round"
+                                                        strokeMiterlimit="10"
+                                                        strokeWidth="36"
                                                     ></ellipse>
                                                     <path
                                                         d="M336 189L224 323L176 269.4"
                                                         fill="transparent"
                                                         stroke="rgb(30, 166, 75)"
-                                                        stroke-width="36"
-                                                        stroke-linecap="round"
-                                                        stroke-linejoin="round"
+                                                        strokeWidth="36"
+                                                        strokeLinecap="round"
+                                                        strokeLinejoin="round"
                                                     ></path>
                                                 </svg>
 
@@ -384,16 +384,16 @@ export default function ProductDetail({ auth }: PageProps) {
                                                         ry="210"
                                                         fill="none"
                                                         stroke="rgb(230, 0, 31)"
-                                                        stroke-linecap="round"
-                                                        stroke-miterlimit="10"
-                                                        stroke-width="36"
+                                                        strokeLinecap="round"
+                                                        strokeMiterlimit="10"
+                                                        strokeWidth="36"
                                                     ></ellipse>
                                                     <path
                                                         fill="none"
                                                         stroke="rgb(230, 0, 31)"
-                                                        stroke-linecap="round"
-                                                        stroke-linejoin="round"
-                                                        stroke-width="36"
+                                                        strokeLinecap="round"
+                                                        strokeLinejoin="round"
+                                                        strokeWidth="36"
                                                         d="M320 320L192 192M192 320l128-128"
                                                     ></path>
                                                 </svg>
@@ -419,7 +419,7 @@ export default function ProductDetail({ auth }: PageProps) {
                 <div className="p-[1.75rem] flex-[1]">
                     <div className="flex font-[600] text-[1.5rem] gap-[1rem]">
                         <svg
-                            tooltip="Success"
+                            // tooltip="Success"
                             aria-hidden="true"
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 512 512"
@@ -433,17 +433,17 @@ export default function ProductDetail({ auth }: PageProps) {
                                 ry="210"
                                 fill="none"
                                 stroke="rgb(30, 166, 75)"
-                                stroke-linecap="round"
-                                stroke-miterlimit="10"
-                                stroke-width="36"
+                                strokeLinecap="round"
+                                strokeMiterlimit="10"
+                                strokeWidth="36"
                             ></ellipse>
                             <path
                                 d="M336 189L224 323L176 269.4"
                                 fill="transparent"
                                 stroke="rgb(30, 166, 75)"
-                                stroke-width="36"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
+                                strokeWidth="36"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
                             ></path>
                         </svg>
                         asahi-intecc-food
@@ -461,15 +461,15 @@ export default function ProductDetail({ auth }: PageProps) {
                                 viewBox="0 0 512 512"
                                 version="1.1"
                                 xmlns="http://www.w3.org/2000/svg"
-                                xmlns:xlink="http://www.w3.org/1999/xlink"
+                                // xmlns:xlink="http://www.w3.org/1999/xlink"
                             >
                                 <title></title>
-                                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                <g stroke="none" strokeWidth="1" fill="none" fillRule="evenodd">
                                     <path
                                         d="M399.608914,57 C413.784791,57 427.960684,62.4078333 438.776426,73.2235621 C449.592141,84.0392638 455,98.2149574 455,112.390686 C455,126.566468 449.592105,140.742274 438.776426,151.558078 L438.776426,151.558078 L191.040603,399.293596 C182.232434,408.101755 171.575528,414.840664 159.841736,419.022244 L159.841736,419.022244 L58.9309718,454.983885 C58.3980325,455.005817 57.9083807,454.793595 57.5574476,454.442654 C57.2063668,454.091565 56.9941379,453.601684 57.0161199,453.068522 L57.0161199,453.068522 L92.977296,352.157786 C97.1588787,340.423838 103.897856,329.766792 112.706129,320.958529 L112.706129,320.958529 L360.441401,73.2235621 C371.257143,62.4078333 385.433036,57 399.608914,57 Z"
                                         stroke="currentColor"
-                                        stroke-width="32"
-                                        fill-rule="nonzero"
+                                        strokeWidth="32"
+                                        fillRule="nonzero"
                                     ></path>
                                     <polyline
                                         fill="currentColor"
