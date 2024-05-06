@@ -17,9 +17,10 @@ class BuildFactory extends Factory
     public function definition(): array
     {
         return [
-            'project_id' => fake()->numberBetween(1, 10),
+            'project_id' => fake()->numberBetween(1, 100),
             'status' => fake()->randomElement(['pending', 'running', 'success', 'failed']),
             'duration' => fake()->time(),
+            'finished_at' => fake()->dateTime(),
         ];
     }
 }

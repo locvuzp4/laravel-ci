@@ -124,7 +124,7 @@ export default function Authenticated({
                 </header>
             )}
 
-            <main>{children}</main>
+            <main className="py-6 max-w-[1600px] mx-auto">{children}</main>
         </div>
     )
 }

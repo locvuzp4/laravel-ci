@@ -15,4 +15,8 @@ class Build extends Model
         'duration',
         'finished_at'
     ];
+
+    public function project() {
+        return $this->belongsTo(Project::class);
+    }
 }

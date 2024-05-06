@@ -13,6 +13,6 @@ class BuildSeeder extends Seeder
      */
     public function run(): void
     {
-        Build::factory()->count(100)->create();
+        Build::factory()->count(500)->create();
     }
 }

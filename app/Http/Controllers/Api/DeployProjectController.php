@@ -5,13 +5,13 @@ namespace App\Http\Controllers\Api;
 use Illuminate\Http\Request;
 use App\Jobs\DeployProject;
 use App\Http\Controllers\Controller;
+use App\Models\Project;
 
 class DeployProjectController extends Controller
 {
     public function build(Request $request) {
-        $test_path = '/home/thdeathz/intern/hls-boilerplate';
-        $test_command = 'yarn build';
+        $project = Project::selectToBuild()->findOrFail($request->project_id);
 
-        DeployProject::dispatch($test_path, $test_command);
+        DeployProject::dispatch($project->directory, $project->command);
     }
 }
