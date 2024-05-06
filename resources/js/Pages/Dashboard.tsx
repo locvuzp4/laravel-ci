@@ -1,9 +1,9 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout'
 import { Head } from '@inertiajs/react'
 import { PageProps } from '@/types'
-import PrimaryButton from '@/Components/PrimaryButton'
 import axios from 'axios'
 import DeployMessage from '@/Components/project/DeployMessage'
+import { Button } from '@/Components/Button'
 
 export default function Dashboard({ auth, projects }: PageProps) {
     const onSubmit = async () => {
@@ -26,7 +26,7 @@ export default function Dashboard({ auth, projects }: PageProps) {
                 <div className="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
                     <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                         <div className="p-6 text-gray-900">
-                            <PrimaryButton onClick={onSubmit}>Start build</PrimaryButton>
+                            <Button onClick={onSubmit}>Start build</Button>
                         </div>
                     </div>
 
