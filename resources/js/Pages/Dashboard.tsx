@@ -1,7 +1,6 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout'
 import { Head } from '@inertiajs/react'
 import { PageProps } from '@/types'
-import DeployMessage from '@/Components/project/DeployMessage'
 import ProjectList from '@/Components/project/ProjectList'
 
 export default function Dashboard({ auth, projects }: PageProps) {
@@ -12,11 +11,7 @@ export default function Dashboard({ auth, projects }: PageProps) {
         >
             <Head title="Dashboard" />
 
-            <div className="space-y-6">
-                <ProjectList projects={projects.data} />
-
-                <DeployMessage user={auth.user} />
-            </div>
+            <ProjectList projects={projects.data} />
         </AuthenticatedLayout>
     )
 }

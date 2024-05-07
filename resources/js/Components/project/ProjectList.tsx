@@ -1,24 +1,25 @@
 import { IProject } from '@/types/project'
 import { DefaultTable } from '../Table'
 import { Button } from '../Button'
-import { startBuild } from '@/Actions/project'
+import { PlayIcon } from '../Icons'
 
 type Props = {
     projects: IProject[]
 }
 
 export default function ProjectList({ projects }: Props) {
-    const onStartBuild = async (id: number) => {
-        await startBuild(id)
-    }
-
     return (
-        <div className="w-[60vw] mx-auto">
+        <div className="w-full">
             <DefaultTable
                 columns={[
                     {
-                        title: 'Name',
-                        dataIndex: 'name'
+                        title: 'Project Name',
+                        dataIndex: 'name',
+                        render: (value, project) => (
+                            <Button link={`/project/${project.id}`} variant="link" className="py-0.5 px-1">
+                                {value}
+                            </Button>
+                        )
                     },
                     {
                         title: 'Last Success',
@@ -34,8 +35,8 @@ export default function ProjectList({ projects }: Props) {
                         title: 'Action',
                         dataIndex: 'id',
                         render: (value) => (
-                            <Button variant="secondary" onClick={() => onStartBuild(value)}>
-                                build
+                            <Button variant="outline" link={`/project/${value}/build`}>
+                                <PlayIcon />
                             </Button>
                         )
                     }

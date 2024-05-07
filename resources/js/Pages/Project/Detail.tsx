@@ -1,12 +1,13 @@
 import React, { useState } from 'react'
-import { Head } from '@inertiajs/react'
+import { Head, usePage } from '@inertiajs/react'
 
-import { PageProps } from '@/types'
+import { PageProps, ProjectDetailPageProps } from '@/types'
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout'
 import JenkinsDropdown from '@/Components/JenkinsDropdown'
 import { ArrowDownIcon, PenIcon, RoundSuccessIcon } from '@/Components/Icons'
 
-export default function ProductDetail({ auth }: PageProps) {
+export default function ProductDetail({ project }: ProjectDetailPageProps) {
+    const user = usePage<PageProps>().props.auth.user
     const [isShowJenkinsDropdown, setIsShowJenkinsDropdown] = useState(false)
 
     const showJenkinsDropdown = (value: boolean) => {
@@ -15,14 +16,14 @@ export default function ProductDetail({ auth }: PageProps) {
 
     return (
         <AuthenticatedLayout
-            user={auth.user}
-            header={<h2 className="font-semibold text-xl text-gray-800 leading-tight">ProductDetail</h2>}
+            user={user}
+            header={<h2 className="font-semibold text-xl text-gray-800 leading-tight">{project.name}</h2>}
         >
-            <Head title="ProductDetail" />
+            <Head title={project.name} />
 
             <div className="flex font-[600] text-[1.5rem] gap-[1rem]">
                 <RoundSuccessIcon className="w-[2rem] h-[2rem]" />
-                asahi-intecc-food
+                {project.name}
             </div>
 
             <div className="flex justify-end text-[0.813rem] font-[500]">

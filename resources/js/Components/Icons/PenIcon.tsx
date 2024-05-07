@@ -6,7 +6,7 @@ type Props = {
     className?: string
 }
 
-export default function PlayIcon({ className }: Props) {
+export default function PenIcon({ className }: Props) {
     return (
         <svg
             className={cn('w-[1.375rem] h-[1.375rem]', className)}

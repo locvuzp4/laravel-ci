@@ -17,8 +17,22 @@ class ProjectController extends Controller
         ]);
     }
 
-    public function show()
+    public function show(Request $request)
     {
-        return Inertia::render('Project/Detail');
+        return Inertia::render('Project/Detail', [
+            "project" => $this->getProject($request->id),
+        ]);
+    }
+
+    public function build(Request $request)
+    {
+        return Inertia::render('Project/Build', [
+            "project" => $this->getProject($request->id),
+        ]);
+    }
+
+    private function getProject($id)
+    {
+        return Project::selectDefault()->where('id', $id)->first();
     }
 }

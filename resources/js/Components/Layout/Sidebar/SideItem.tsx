@@ -31,7 +31,6 @@ export default function SideItem({ icon, title, href, className, routeName, ...p
     return (
         <Link href={href} className={cn(sideItemVariants({ active }), className)} {...props}>
             {icon}
-            <>{console.log('==> router', route().current())}</>
             {title}
         </Link>
     )

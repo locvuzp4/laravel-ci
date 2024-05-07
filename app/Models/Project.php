@@ -34,6 +34,7 @@ class Project extends Model
     public function scopeSelectToBuild($query)
     {
         return $query->select(
+            'id',
             'directory',
             'command',
         );

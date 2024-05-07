@@ -12,6 +12,6 @@ class DeployProjectController extends Controller
     public function build(Request $request) {
         $project = Project::selectToBuild()->findOrFail($request->project_id);
 
-        DeployProject::dispatch($project->directory, $project->command);
+        DeployProject::dispatch($project->id, $project->directory, $project->command);
     }
 }

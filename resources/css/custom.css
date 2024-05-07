@@ -1,0 +1,21 @@
+.size-24px {
+    width: 24px;
+    height: 24px;
+}
+.buildicon {
+    fill: none;
+    stroke: rgb(30, 166, 75);
+    stroke-miterlimit: 10;
+    stroke-width: 32px;
+}
+.content-center {
+    display: flex;
+    justify-content: center;
+}
+
+.text-content {
+    color: var(--text-color);
+    font-family: var(--font-family-sans);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-base);
+}

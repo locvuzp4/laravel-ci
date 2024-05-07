@@ -26,6 +26,7 @@ Route::middleware('auth')->group(function () {
         // Route::get('/create', [ProjectController::class, 'create'])->name('project.create');
         // Route::post('/store', [ProjectController::class, 'store'])->name('project.store');
         Route::get('/{id}', [ProjectController::class, 'show'])->name('project.detail');
+        Route::get('/{id}/build', [ProjectController::class, 'build'])->name('project.build');
         // Route::get('/{id}/edit', [ProjectController::class, 'edit'])->name('project.edit');
         // Route::patch('/{id}', [ProjectController::class, 'update'])->name('project.update');
         // Route::delete('/{id}', [ProjectController::class, 'destroy'])->name('project.destroy');

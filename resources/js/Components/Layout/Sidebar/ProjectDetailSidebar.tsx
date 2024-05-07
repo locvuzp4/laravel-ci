@@ -5,16 +5,30 @@ import BuildHistory from '@/Components/Layout/Sidebar/BuildHistory'
 import { SideMenu, SideSection } from '@/Components/Layout/Sidebar/SideSection'
 
 export default function ProjectDetailSideBar() {
+    const projectId = route().params.id as string
+
+    if (!projectId) return null
+
     return (
         <SideSection>
             <SideMenu className="font-medium">
-                <SideItem icon={<Document />} title="Status" href="/project/1" routeName="project.detail" />
+                <SideItem
+                    icon={<Document />}
+                    title="Status"
+                    href={`/project/${projectId}`}
+                    routeName="project.detail"
+                />
 
                 <SideItem icon={<HtmlIcon />} title="Changes" href="/" routeName="project.edit" />
 
-                <SideItem icon={<FolderIcon />} title="Workspace" href="/" routeName="project.build" />
+                <SideItem icon={<FolderIcon />} title="Workspace" href="/" routeName="project.log" />
 
-                <SideItem icon={<PlayIcon />} title="Build Now" href="/" routeName="project.log" />
+                <SideItem
+                    icon={<PlayIcon />}
+                    title="Build Now"
+                    href={`/project/${projectId}/build`}
+                    routeName="project.build"
+                />
 
                 <SideItem icon={<SettingIcon />} title="Configure" href="/" routeName="project.setting" />
 

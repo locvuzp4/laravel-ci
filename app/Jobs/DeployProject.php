@@ -13,6 +13,8 @@ class DeployProject implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
+    protected $project_id;
+
     protected $path;
 
     protected $command;
@@ -20,8 +22,9 @@ class DeployProject implements ShouldQueue
     /**
      * Create a new job instance.
      */
-    public function __construct(string $path, string $command)
+    public function __construct(int $project_id, string $path, string $command)
     {
+        $this->project_id = $project_id;
         $this->path = $path;
         $this->command = $command;
     }
@@ -31,6 +34,7 @@ class DeployProject implements ShouldQueue
      */
     public function handle(): void
     {
+        DeployMessage::dispatch($this->project_id, 'Deploying project '.$this->project_id.'...');
         \Log::info('Deploying project...');
         $descriptorspec = array(
             0 => array("pipe", "r"),  // stdin
@@ -48,7 +52,7 @@ class DeployProject implements ShouldQueue
             while ($s = fgets($pipes[1])) {
                 \Log::info($s);
                 echo $s;
-                DeployMessage::dispatch($s); // Send message to client
+                DeployMessage::dispatch($this->project_id, $s); // Send message to client
                 flush(); // Flush buffer to display immediately
             }
             fclose($pipes[1]);
