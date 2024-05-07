@@ -13,7 +13,7 @@ export default function ProjectList({ projects }: Props) {
     }
 
     return (
-        <div className="w-[60vw] mx-auto mt-4">
+        <div className="w-[60vw] mx-auto">
             <DefaultTable
                 columns={[
                     {

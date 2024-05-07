@@ -1,0 +1,72 @@
+import { useState } from 'react'
+import { Link } from '@inertiajs/react'
+
+import { User } from '@/types'
+import { cn } from '@/lib/utils'
+
+import ApplicationLogo from '@/Components/ApplicationLogo'
+import NavLink from '@/Components/Layout/Navbar/NavLink'
+import UserMenu from '@/Components/Layout/Navbar/UserMenu'
+import MobileMenu from '@/Components/Layout/Navbar/MobileMenu'
+
+type Props = {
+    user: User
+}
+
+export default function Navbar({ user }: Props) {
+    const [showingNavigationDropdown, setShowingNavigationDropdown] = useState(false)
+
+    return (
+        <nav className="bg-white border-b border-gray-100">
+            <div className="mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="flex justify-between h-16">
+                    <div className="flex">
+                        <div className="shrink-0 flex items-center">
+                            <Link href="/">
+                                <ApplicationLogo className="block h-9 w-auto fill-current text-gray-800" />
+                            </Link>
+                        </div>
+
+                        <div className="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                            <NavLink href={route('dashboard')} active={route().current('dashboard')}>
+                                Dashboard
+                            </NavLink>
+                        </div>
+                    </div>
+
+                    <div className="hidden sm:flex sm:items-center sm:ms-6">
+                        <UserMenu username={user.name} />
+                    </div>
+
+                    <div className="-me-2 flex items-center sm:hidden">
+                        <button
+                            onClick={() => setShowingNavigationDropdown((previousState) => !previousState)}
+                            className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out"
+                        >
+                            <svg className="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+                                <path
+                                    className={!showingNavigationDropdown ? 'inline-flex' : 'hidden'}
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                    d="M4 6h16M4 12h16M4 18h16"
+                                />
+                                <path
+                                    className={showingNavigationDropdown ? 'inline-flex' : 'hidden'}
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                    d="M6 18L18 6M6 6l12 12"
+                                />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div className={cn(showingNavigationDropdown ? 'block' : 'hidden', ' sm:hidden')}>
+                <MobileMenu username={user.name} email={user.email} />
+            </div>
+        </nav>
+    )
+}
