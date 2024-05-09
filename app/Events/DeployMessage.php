@@ -14,16 +14,16 @@ class DeployMessage implements ShouldBroadcastNow
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
-    protected $project_id;
+    protected $build_id;
 
     protected $message;
 
     /**
      * Create a new event instance.
      */
-    public function __construct(int $project_id, string $message)
+    public function __construct(int $build_id, string $message)
     {
-        $this->project_id = $project_id;
+        $this->build_id = $build_id;
         $this->message = $message;
     }
 
@@ -43,7 +43,7 @@ class DeployMessage implements ShouldBroadcastNow
     public function broadcastOn(): array
     {
         return [
-            new PrivateChannel('build.'.$this->project_id),
+            new PrivateChannel('build.'.$this->build_id),
         ];
     }
 

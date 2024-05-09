@@ -1,14 +1,16 @@
 import { PropsWithChildren, ReactNode } from 'react'
 
 import { User } from '@/types'
+import { IBuildLog } from '@/types/project'
 import Navbar from '@/Components/Layout/Navbar'
 import Sidebar from '@/Components/Layout/Sidebar'
 
 export default function Authenticated({
     user,
+    builds,
     header,
     children
-}: PropsWithChildren<{ user: User; header?: ReactNode }>) {
+}: PropsWithChildren<{ user: User; builds?: IBuildLog[]; header?: ReactNode }>) {
     return (
         <div className="min-h-screen">
             <Navbar user={user} />
@@ -20,7 +22,7 @@ export default function Authenticated({
             )}
 
             <main className="flex py-6 max-w-[1600px] mx-auto">
-                <Sidebar />
+                <Sidebar builds={builds} />
 
                 <div className="grow shrink w-0 p-[1.75rem]">{children}</div>
             </main>

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('repository');
             $table->string('branch');
             $table->string('directory');
-            $table->string('command');
+            $table->json('command');
             $table->timestamps();
         });
     }

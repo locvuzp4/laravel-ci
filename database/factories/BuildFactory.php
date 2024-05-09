@@ -18,7 +18,7 @@ class BuildFactory extends Factory
     {
         return [
             'project_id' => fake()->numberBetween(1, 100),
-            'status' => fake()->randomElement(['pending', 'running', 'success', 'failed']),
+            'status' => fake()->randomElement(['success', 'failed']),
             'duration' => fake()->time(),
             'finished_at' => fake()->dateTime(),
         ];

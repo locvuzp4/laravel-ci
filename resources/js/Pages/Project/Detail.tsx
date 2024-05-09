@@ -1,28 +1,32 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { Head, usePage } from '@inertiajs/react'
 
-import { PageProps, ProjectDetailPageProps } from '@/types'
+import { PageProps } from '@/types'
+import { ProjectDetailPageProps } from '@/types/project'
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout'
-import JenkinsDropdown from '@/Components/JenkinsDropdown'
-import { ArrowDownIcon, PenIcon, RoundSuccessIcon } from '@/Components/Icons'
+import { PenIcon } from '@/Components/Icons'
+import BuildLogItem from '@/Components/Project/BuildLogItem'
+import ProjectStatus from '@/Components/Project/ProjectStatus'
 
-export default function ProductDetail({ project }: ProjectDetailPageProps) {
+export default function ProductDetail({
+    project,
+    builds,
+    last_build,
+    last_failed_build,
+    last_success_build
+}: ProjectDetailPageProps) {
     const user = usePage<PageProps>().props.auth.user
-    const [isShowJenkinsDropdown, setIsShowJenkinsDropdown] = useState(false)
-
-    const showJenkinsDropdown = (value: boolean) => {
-        setIsShowJenkinsDropdown(!value)
-    }
 
     return (
         <AuthenticatedLayout
             user={user}
+            builds={builds.data}
             header={<h2 className="font-semibold text-xl text-gray-800 leading-tight">{project.name}</h2>}
         >
             <Head title={project.name} />
 
             <div className="flex font-[600] text-[1.5rem] gap-[1rem]">
-                <RoundSuccessIcon className="w-[2rem] h-[2rem]" />
+                <ProjectStatus status={project.current_status} className="w-[2rem] h-[2rem]" />
                 {project.name}
             </div>
 
@@ -47,22 +51,12 @@ export default function ProductDetail({ project }: ProjectDetailPageProps) {
 
             <h2 className="text-[1.35rem] font-[650] mb-[1.75rem]">Permalinks</h2>
 
-            <ul className="my-[0.875rem] pl-[2.5rem] list-disc text-[0.875rem] font-[500]">
-                <li>
-                    <div className="flex">
-                        <a href="lastBuild/" className="hover:underline text-[rgb(0,111,230)]">
-                            Last build (#143), 16 days ago
-                        </a>
-                        <button
-                            data-href="https://jenkins.dev.yopaz.com/job/asahi-intecc-food/lastBuild/"
-                            aria-expanded="false"
-                            onClick={() => showJenkinsDropdown(isShowJenkinsDropdown)}
-                        >
-                            <ArrowDownIcon className="opacity-50" />
-                        </button>
-                    </div>
-                    <JenkinsDropdown isShowJenkinsDropdown={isShowJenkinsDropdown} />
-                </li>
+            <ul className="my-[0.25rem] pl-[2.5rem] list-disc text-[0.875rem] font-[500]">
+                {last_build && <BuildLogItem projectId={project.id} build={last_build} />}
+                {last_success_build && (
+                    <BuildLogItem status="successful" projectId={project.id} build={last_success_build} />
+                )}
+                {last_failed_build && <BuildLogItem status="failed" projectId={project.id} build={last_failed_build} />}
             </ul>
         </AuthenticatedLayout>
     )

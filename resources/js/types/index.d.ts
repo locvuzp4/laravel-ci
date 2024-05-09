@@ -20,7 +20,3 @@ export type PageProps<T extends Record<string, unknown> = Record<string, unknown
     }
     projects: PaginationApiResponse<IProject[]>
 }
-
-export type ProjectDetailPageProps = {
-    project: IProject
-}

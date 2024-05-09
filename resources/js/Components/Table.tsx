@@ -69,7 +69,7 @@ TableHead.displayName = 'TableHead'
 
 const TableCell = React.forwardRef<
     HTMLTableCellElement,
-    React.TdHTMLAttributes<HTMLTableCellElement> & { className?: string }
+    React.TdHTMLAttributes<HTMLTableCellElement> & { className?: string; colspan?: string }
 >(({ className, ...props }, ref) => (
     <td
         ref={ref}
@@ -116,6 +116,13 @@ function DefaultTable({ columns, dataSources }: DefaultTableProps) {
                         ))}
                     </TableRow>
                 ))}
+                {dataSources.length === 0 && (
+                    <TableRow className="font-medium text-lg py-12 text-center">
+                        <TableCell colspan="100%" className="py-12 opacity-50">
+                            Table empty.
+                        </TableCell>
+                    </TableRow>
+                )}
             </TableBody>
         </Table>
     )

@@ -21,15 +21,28 @@ const sideItemVariants = cva(
 interface Props extends InertiaLinkProps, VariantProps<typeof sideItemVariants> {
     icon: React.ReactNode
     title: string
-    href: string
     routeName: string
+    clickAction?: () => void
 }
 
-export default function SideItem({ icon, title, href, className, routeName, ...props }: Props) {
+export default function SideItem({ icon, title, className, routeName, clickAction, ...props }: Props) {
     const active = route().current() === routeName
 
+    const handleOnClick = () => {
+        if (typeof clickAction === 'function') clickAction()
+    }
+
+    if (clickAction) {
+        return (
+            <button className={cn(sideItemVariants({ active }), className)} onClick={handleOnClick}>
+                {icon}
+                {title}
+            </button>
+        )
+    }
+
     return (
-        <Link href={href} className={cn(sideItemVariants({ active }), className)} {...props}>
+        <Link className={cn(sideItemVariants({ active }), className)} {...props}>
             {icon}
             {title}
         </Link>

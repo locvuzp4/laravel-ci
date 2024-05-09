@@ -1,10 +1,39 @@
 import React from 'react'
+import { Link } from '@inertiajs/react'
 
+import { IBuildLog } from '@/types/project'
 import { CloudIcon, ArrowDownIcon, SearchIcon, RoundSuccessIcon, RoundFailIcon } from '@/Components/Icons'
 
-export default function BuildHistory() {
+function BuildHistoryItem({ projectId, build }: { projectId: string; build: IBuildLog }) {
     return (
-        <div className="px-2 border-[#000]">
+        <tr>
+            <td className="py-2">
+                <div className="flex gap-[.3rem] items-center font-semibold">
+                    {build.status === 'success' ? <RoundSuccessIcon /> : <RoundFailIcon />}
+
+                    <Link href={`/build/${projectId}/${build.id}`} className="underline">
+                        #{build.id}
+                    </Link>
+                </div>
+                <Link
+                    href={`/build/${projectId}/${build.id}`}
+                    className="relative underline pl-[1.25rem] before before:w-[1px] before:h-[13px] before:bg-[#9ba7af] before:absolute before:top-[2.5px] before:left-[.5rem] mt-[5px] inline-block"
+                >
+                    {build.display_finished_at}
+                </Link>
+            </td>
+        </tr>
+    )
+}
+
+type Props = {
+    projectId: string
+    builds: IBuildLog[]
+}
+
+export default function BuildHistory({ projectId, builds }: Props) {
+    return (
+        <div className="px-2 border-[#000] pb-[.65rem]">
             <div className="flex text-[.875rem] py-[.65rem]">
                 <div className="flex-[1]">
                     <div className="grid grid-cols-[auto,1fr,auto] items-center">
@@ -12,9 +41,7 @@ export default function BuildHistory() {
                             <CloudIcon />
                         </a>
                         Build History
-                        <a href="/job/asahi-intecc-food/buildTimeTrend" className="underline font-[600]">
-                            trend
-                        </a>
+                        <p className="underline font-[600]">trend</p>
                     </div>
                 </div>
                 <a href="/toggleCollapse?paneId=buildHistory" title="collapse" className="ml-[.5rem] flex items-center">
@@ -39,41 +66,10 @@ export default function BuildHistory() {
             </div>
 
             <table className="text-[.875rem] w-[100%]">
-                <tbody>
-                    <tr className="bg-[rgb(248,248,248)]">
-                        <td className="py-2">
-                            <div className="flex gap-[.3rem] items-center">
-                                <RoundSuccessIcon />
-
-                                <a href="" className="underline">
-                                    #123
-                                </a>
-                            </div>
-                            <a
-                                href=""
-                                className="relative underline pl-[1.25rem] before before:w-[1px] before:h-[13px] before:bg-[#9ba7af] before:absolute before:top-[2.5px] before:left-[.5rem] mt-[5px] inline-block"
-                            >
-                                19:05, 17 thg 4, 2024
-                            </a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td className="py-2">
-                            <div className="flex gap-[.3rem] items-center">
-                                <RoundFailIcon />
-
-                                <a href="" className="underline">
-                                    #123
-                                </a>
-                            </div>
-                            <a
-                                href=""
-                                className="relative underline pl-[1.25rem] before before:w-[1px] before:h-[13px] before:bg-[#9ba7af] before:absolute before:top-[2.5px] before:left-[.5rem] mt-[5px] inline-block"
-                            >
-                                19:05, 17 thg 4, 2024
-                            </a>
-                        </td>
-                    </tr>
+                <tbody className="[&>tr:first-child]:bg-[rgb(248,248,248)]">
+                    {builds.map((build) => (
+                        <BuildHistoryItem key={build.id} projectId={projectId} build={build} />
+                    ))}
                 </tbody>
             </table>
         </div>

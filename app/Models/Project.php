@@ -19,7 +19,12 @@ class Project extends Model
 
     protected $appends = [
         'last_success_at',
-        'last_failure_at'
+        'last_failed_at',
+        'current_status'
+    ];
+
+    protected $casts = [
+        'command' => 'array'
     ];
 
     public function scopeSelectDefault($query)
@@ -35,6 +40,7 @@ class Project extends Model
     {
         return $query->select(
             'id',
+            'name',
             'directory',
             'command',
         );
@@ -52,20 +58,24 @@ class Project extends Model
 
     public function last_success_build()
     {
-        return $this->last_build()->where('status', 'success');
+        return $this->last_build()->where('status', 'success')->first();
     }
 
-    public function last_failure_build()
+    public function last_failed_build()
     {
-        return $this->last_build()->where('status', 'failure');
+        return $this->last_build()->where('status', 'failed')->first();
     }
 
     public function getLastSuccessAtAttribute() {
-        return $this->getFinishedAtBuildTime($this->last_success_build()->first()?->finished_at);
+        return $this->getFinishedAtBuildTime($this->last_success_build()?->finished_at);
     }
 
-    public function getLastFailureAtAttribute() {
-        return $this->getFinishedAtBuildTime($this->last_failure_build()->first()?->finished_at);
+    public function getLastFailedAtAttribute() {
+        return $this->getFinishedAtBuildTime($this->last_failed_build()?->finished_at);
+    }
+
+    public function getCurrentStatusAttribute() {
+        return $this->last_build()->first()?->status;
     }
 
     private function getFinishedAtBuildTime($finished_at) {

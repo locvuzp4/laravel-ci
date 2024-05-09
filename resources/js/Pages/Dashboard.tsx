@@ -1,7 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout'
 import { Head } from '@inertiajs/react'
 import { PageProps } from '@/types'
-import ProjectList from '@/Components/project/ProjectList'
+import ProjectList from '@/Components/Project/ProjectList'
 
 export default function Dashboard({ auth, projects }: PageProps) {
     return (

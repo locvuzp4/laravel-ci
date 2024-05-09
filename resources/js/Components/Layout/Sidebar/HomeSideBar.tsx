@@ -7,8 +7,8 @@ export default function HomeSideBar() {
     return (
         <SideSection>
             <SideMenu className="font-medium">
-                <SideItem icon={<HomeIcon />} title="Dashboard" href="/dashboard" routeName="dashboard" />
-                <SideItem icon={<PlusIcon />} title="New project" href="/project/create" routeName="project.create" />
+                <SideItem icon={<HomeIcon />} title="Dashboard" href="/" routeName="dashboard" />
+                <SideItem icon={<PlusIcon />} title="New project" href="/" routeName="project.create" disabled />
             </SideMenu>
         </SideSection>
     )

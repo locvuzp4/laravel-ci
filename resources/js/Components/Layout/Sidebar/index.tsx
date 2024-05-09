@@ -1,10 +1,14 @@
+import { IBuildLog } from '@/types/project'
 import HomeSideBar from './HomeSideBar'
 import ProjectDetailSideBar from './ProjectDetailSidebar'
+import BuildSidebar from './BuildSidebar'
 
-export default function Sidebar() {
+export default function Sidebar({ builds }: { builds?: IBuildLog[] }) {
     const currentRoute = route().current()
 
-    if (currentRoute?.includes('project')) return <ProjectDetailSideBar />
+    if (currentRoute?.includes('project')) return <ProjectDetailSideBar builds={builds} />
+
+    if (currentRoute?.includes('build')) return <BuildSidebar />
 
     return <HomeSideBar />
 }

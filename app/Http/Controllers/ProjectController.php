@@ -19,20 +19,14 @@ class ProjectController extends Controller
 
     public function show(Request $request)
     {
+        $project = Project::selectDefault()->where('id', $request->id)->first();
+
         return Inertia::render('Project/Detail', [
-            "project" => $this->getProject($request->id),
+            "project" => $project,
+            "builds" => $project->builds()->orderBy('id', 'desc')->paginate(10),
+            "last_build" => $project->last_build()->first(),
+            "last_success_build" => $project->last_success_build(),
+            "last_failed_build" => $project->last_failed_build(),
         ]);
-    }
-
-    public function build(Request $request)
-    {
-        return Inertia::render('Project/Build', [
-            "project" => $this->getProject($request->id),
-        ]);
-    }
-
-    private function getProject($id)
-    {
-        return Project::selectDefault()->where('id', $id)->first();
     }
 }
