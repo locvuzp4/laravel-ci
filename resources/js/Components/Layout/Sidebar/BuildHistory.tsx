@@ -2,14 +2,15 @@ import React from 'react'
 import { Link } from '@inertiajs/react'
 
 import { IBuildLog } from '@/types/project'
-import { CloudIcon, ArrowDownIcon, SearchIcon, RoundSuccessIcon, RoundFailIcon } from '@/Components/Icons'
+import { CloudIcon, ArrowDownIcon, SearchIcon } from '@/Components/Icons'
+import ProjectStatus from '@/Components/Project/ProjectStatus'
 
 function BuildHistoryItem({ projectId, build }: { projectId: string; build: IBuildLog }) {
     return (
         <tr>
             <td className="py-2">
                 <div className="flex gap-[.3rem] items-center font-semibold">
-                    {build.status === 'success' ? <RoundSuccessIcon /> : <RoundFailIcon />}
+                    <ProjectStatus status={build.status} />
 
                     <Link href={`/build/${projectId}/${build.id}`} className="underline">
                         #{build.id}

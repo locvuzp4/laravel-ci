@@ -91,7 +91,7 @@ class DeployProject implements ShouldQueue
 
     private function getCommand()
     {
-        return implode(' && ', $this->project->command);
+        return implode("\n", $this->project->command);
     }
 
     private function displayMessage($message): void

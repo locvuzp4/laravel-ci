@@ -8,7 +8,7 @@ export default function Sidebar({ builds }: { builds?: IBuildLog[] }) {
 
     if (currentRoute?.includes('project')) return <ProjectDetailSideBar builds={builds} />
 
-    if (currentRoute?.includes('build')) return <BuildSidebar />
+    if (currentRoute?.includes('build')) return <BuildSidebar builds={builds} />
 
     return <HomeSideBar />
 }

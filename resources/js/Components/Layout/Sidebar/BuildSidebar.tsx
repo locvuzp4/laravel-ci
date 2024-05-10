@@ -1,10 +1,16 @@
 import React from 'react'
 
-import { ArrowRightIcon, ConsoleIcon, Document, TrashIcon } from '@/Components/Icons'
+import { IBuildLog } from '@/types/project'
+import { ArrowRightIcon, ConsoleIcon, Document } from '@/Components/Icons'
 import SideItem from '@/Components/Layout/Sidebar/SideItem'
 import { SideMenu, SideSection } from '@/Components/Layout/Sidebar/SideSection'
+import BuildHistory from '@/Components/Layout/Sidebar/BuildHistory'
 
-export default function BuildSidebar() {
+type Props = {
+    builds?: IBuildLog[]
+}
+
+export default function BuildSidebar({ builds }: Props) {
     const projectId = route().params.projectId as string
     const buildId = route().params.buildId as string
 
@@ -27,8 +33,6 @@ export default function BuildSidebar() {
                     routeName="build.log"
                 />
 
-                <SideItem icon={<TrashIcon />} title="Delete build" href="/" routeName="build.delete" />
-
                 <SideItem
                     icon={<ArrowRightIcon />}
                     title="Back to Project"
@@ -36,6 +40,12 @@ export default function BuildSidebar() {
                     routeName="build.back"
                 />
             </SideMenu>
+
+            {builds && (
+                <SideMenu className="rounded-[1rem] border">
+                    <BuildHistory projectId={projectId} builds={builds} />
+                </SideMenu>
+            )}
         </SideSection>
     )
 }
