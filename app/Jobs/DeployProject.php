@@ -2,14 +2,14 @@
 
 namespace App\Jobs;
 
+use App\Events\DeployMessage;
+use App\Models\Build;
+use App\Models\Project;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-use App\Events\DeployMessage;
-use App\Models\Project;
-use App\Models\Build;
 
 class DeployProject implements ShouldQueue
 {
@@ -21,11 +21,11 @@ class DeployProject implements ShouldQueue
 
     protected $output = '';
 
-    protected $descriptorspec = array(
-        0 => array("pipe", "r"),  // stdin
-        1 => array("pipe", "w"),  // stdout
-        2 => array("pipe", "w")   // stderr
-    );
+    protected $descriptorspec = [
+        0 => ['pipe', 'r'],  // stdin
+        1 => ['pipe', 'w'],  // stdout
+        2 => ['pipe', 'w'],   // stderr
+    ];
 
     /**
      * Create a new job instance.
@@ -63,7 +63,6 @@ class DeployProject implements ShouldQueue
             }
             fclose($pipes[1]);
 
-
             while ($s = fgets($pipes[2])) {
                 $this->displayMessage($s);
             }
@@ -73,17 +72,19 @@ class DeployProject implements ShouldQueue
         // get exit code
         $isSuccess = proc_get_status($process)['exitcode'] === 0;
 
-        if($isSuccess) {
+        if ($isSuccess) {
+            $this->project->notifyToSlack($this->project->name.' deploy successfully');
             $this->displayMessage($this->project->name.' deploy successfully');
         } else {
+            $this->project->notifyToSlack($this->project->name.'  deploy failed');
             $this->displayMessage($this->project->name.' deploy failed');
         }
 
         Build::where('id', $this->buildId)->update([
-            'status' =>  $isSuccess ? 'success' : 'failed',
+            'status' => $isSuccess ? 'success' : 'failed',
             'finished_at' => now(),
             'output' => $this->output,
-            'duration' => abs(now()->diffInSeconds(Build::find($this->buildId)->created_at))
+            'duration' => abs(now()->diffInSeconds(Build::find($this->buildId)->created_at)),
         ]);
 
         $this->displayMessage('Done');
