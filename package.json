@@ -4,7 +4,6 @@
     "scripts": {
         "dev": "vite",
         "build": "tsc && vite build",
-        "prepare": "husky .husky",
         "lint": "eslint ./resources/js",
         "lint:fix": "eslint ./resources/js --fix",
         "lint-staged": "lint-staged"
@@ -26,7 +25,6 @@
         "eslint-plugin-prettier": "^5.1.3",
         "eslint-plugin-react": "^7.34.1",
         "eslint-plugin-react-hooks": "^4.6.2",
-        "husky": "^9.0.11",
         "laravel-echo": "^1.16.1",
         "laravel-vite-plugin": "^1.0",
         "lint-staged": "^15.2.2",
