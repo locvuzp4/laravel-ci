@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Events\DeployMessage;
 
 class Build extends Model
 {
@@ -15,11 +16,18 @@ class Build extends Model
         'duration',
         'output',
         'finished_at',
+        'webhook_payload',
     ];
 
     protected $appends = [
         'display_finished_at',
     ];
+
+    protected $casts = [
+        'webhook_payload' => 'array',
+    ];
+
+    protected $output = '';
 
     public function project()
     {
@@ -33,11 +41,115 @@ class Build extends Model
 
     public function scopeSelectDetail($query)
     {
-        return $query->select('id', 'status', 'duration', 'output', 'finished_at', 'project_id');
+        return $query->select('id', 'status', 'duration', 'output', 'finished_at', 'project_id', 'webhook_payload');
     }
 
     public function getDisplayFinishedAtAttribute()
     {
         return \Carbon\Carbon::parse($this->finished_at)->diffForHumans();
+    }
+
+    public function start(): void
+    {
+        $message = 'Start deploy '.$this->project->name.' - #'.$this->id.$this->getPusherName();
+
+        $this->message($message."\n");
+        $this->notifyToSlack($message);
+    }
+
+    public function end(bool $status): void
+    {
+        $message = 'Success';
+        $color = "#00FF00";
+
+        if(!$status) {
+            $message = 'Failed';
+            $color = "#FF0000";
+        }
+
+        $this->message($message);
+
+        $this->update([
+            'status' => $status ? 'success' : 'failed',
+            'finished_at' => now(),
+            'output' => $this->output,
+            'duration' => abs(now()->diffInSeconds($this->created_at)),
+        ]);
+
+        $this->message('Done');
+        $this->notifyToSlack($this->project->name.' - #'.$this->id.' Deploy '.$message, $color);
+    }
+
+    public function message($message): void
+    {
+        \Log::info($message);
+        echo $message;
+        DeployMessage::dispatch($this->id, $message); // Send message to client
+        flush(); // Flush buffer to display immediately
+        $this->output .= $message;
+    }
+
+    public function notifyToSlack ($text, $color = '#00FF00')
+    {
+        $data = array(
+            'blocks' => array(
+                array(
+                    "type" => "section",
+                    "text" => array(
+                        "type" => "plain_text",
+                        "text" => $text,
+                        "emoji" => true
+                    )
+                )
+            ),
+            'attachments' => array(
+                array(
+                    'color' => $color,
+                    'blocks' => array(
+                        array(
+                            'type' => 'section',
+                            'text' => array(
+                                'type' => 'mrkdwn',
+                                'text' => $this->getLogUrl(),
+                            )
+                        )
+                    )
+                )
+            )
+        );
+
+        $postfields = json_encode($data);
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+        CURLOPT_URL => 'https://hooks.slack.com/services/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',
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_ENCODING => '',
+        CURLOPT_MAXREDIRS => 10,
+        CURLOPT_TIMEOUT => 0,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+        CURLOPT_CUSTOMREQUEST => 'POST',
+        CURLOPT_POSTFIELDS => $postfields,
+        CURLOPT_HTTPHEADER => array(
+            'Content-type: application/json',
+            'Cookie: b=b4da9b87c597d35f77e475e8fea43f9d'
+        ),
+        ));
+
+        $response = curl_exec($curl);
+
+        curl_close($curl);
+        echo $response;
+    }
+
+    private function getLogUrl(): string
+    {
+        return '(<'.config('app.url').'/build/'.$this->project->id.'/'.$this->id.'/log|Open log>)';
+    }
+
+    private function getPusherName(): string
+    {
+        return $this->webhook_payload ? ' by '.$this->webhook_payload['pusher']['name'] : '';
     }
 }

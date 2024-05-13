@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\DeployProjectController;
 use App\Http\Controllers\BuildController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
+use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth')->group(function () {

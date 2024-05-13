@@ -33,6 +33,8 @@ export type ProjectDetailPageProps = {
 export interface IBuildLogDetail extends IBuildLog {
     output: string
     duration: string
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    webhook_payload: any
     project: {
         id: number
         name: string

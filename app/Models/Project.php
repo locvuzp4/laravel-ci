@@ -47,14 +47,14 @@ class Project extends Model
         );
     }
 
-    public function build()
+    public function build($webhook_payload = null)
     {
-        $this->notifyToSlack("Start build $this->name");
         $build = Build::create([
             'project_id' => $this->id,
+            'webhook_payload' => $webhook_payload,
         ]);
 
-        DeployProject::dispatch($this, $build->id);
+        DeployProject::dispatch($build);
 
         return $build->id;
     }
@@ -97,37 +97,5 @@ class Project extends Model
     private function getFinishedAtBuildTime($finished_at)
     {
         return $finished_at ? \Carbon\Carbon::parse($finished_at)->diffForHumans() : null;
-    }
-
-    public function notifyToSlack ($text) {
-
-        $data = array(
-            'text' => $text
-        );
-
-        $postfields = json_encode($data);
-        $curl = curl_init();
-
-        curl_setopt_array($curl, array(
-        CURLOPT_URL => 'https://hooks.slack.com/services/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',
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_ENCODING => '',
-        CURLOPT_MAXREDIRS => 10,
-        CURLOPT_TIMEOUT => 0,
-        CURLOPT_FOLLOWLOCATION => true,
-        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-        CURLOPT_CUSTOMREQUEST => 'POST',
-        CURLOPT_POSTFIELDS => $postfields,
-        CURLOPT_HTTPHEADER => array(
-            'Content-type: application/json',
-            'Cookie: b=b4da9b87c597d35f77e475e8fea43f9d'
-        ),
-        ));
-
-        $response = curl_exec($curl);
-
-        curl_close($curl);
-        // echo $response;
-
     }
 }

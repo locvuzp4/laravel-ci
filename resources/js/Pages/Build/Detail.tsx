@@ -5,6 +5,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout'
 import { IBuildLogDetail } from '@/types/project'
 import ProjectStatus from '@/Components/Project/ProjectStatus'
 import { HtmlIcon } from '@/Components/Icons'
+import GitLog from '@/Components/Project/GitLog'
 
 type Props = {
     build: IBuildLogDetail
@@ -27,7 +28,7 @@ export default function Detail({ build }: Props) {
             header={<h2 className="font-semibold text-xl text-gray-800 leading-tight">{build.project.name}</h2>}
         >
             <Head title={build.project.name} />
-
+            <>{console.log('==> build detail', build)}</>
             <div className="flex justify-between items-start">
                 <div className="flex font-[600] text-[1.5rem] gap-[1rem]">
                     <ProjectStatus status={build.status} className="w-[2rem] h-[2rem]" />
@@ -49,6 +50,8 @@ export default function Detail({ build }: Props) {
                     <LogLink title="log" href={`/build/${build.project.id}/${build.id}/log`} />)
                 </div>
             </div>
+
+            {build.webhook_payload && <GitLog webhook_payload={build.webhook_payload} />}
         </AuthenticatedLayout>
     )
 }
