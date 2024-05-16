@@ -28,7 +28,7 @@ export default function Detail({ build }: Props) {
             header={<h2 className="font-semibold text-xl text-gray-800 leading-tight">{build.project.name}</h2>}
         >
             <Head title={build.project.name} />
-            <>{console.log('==> build detail', build)}</>
+
             <div className="flex justify-between items-start">
                 <div className="flex font-[600] text-[1.5rem] gap-[1rem]">
                     <ProjectStatus status={build.status} className="w-[2rem] h-[2rem]" />

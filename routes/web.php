@@ -15,11 +15,13 @@ Route::middleware('auth')->group(function () {
 
     Route::prefix('project')->group(function () {
         Route::get('/{id}', [ProjectController::class, 'show'])->name('project.detail');
+        Route::get('/{id}/change', [ProjectController::class, 'change'])->name('project.change');
     });
 
     Route::prefix('build/{projectId}')->group(function () {
         Route::get('/{buildId}', [BuildController::class, 'show'])->name('build.detail');
         Route::get('/{buildId}/log', [BuildController::class, 'log'])->name('build.log');
+        Route::get('/{buildId}/change', [BuildController::class, 'change'])->name('build.change');
     });
 
     Route::prefix('api')->group(function () {

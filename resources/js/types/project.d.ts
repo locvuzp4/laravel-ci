@@ -41,6 +41,16 @@ export interface IBuildLogDetail extends IBuildLog {
     }
 }
 
+export interface IProjectChangePageProps {
+    builds: {
+        data: IBuildLogDetail[]
+    }
+    project: {
+        id: number
+        name: string
+    }
+}
+
 export interface IStartBuildResponse {
     message: string
     build_id: number

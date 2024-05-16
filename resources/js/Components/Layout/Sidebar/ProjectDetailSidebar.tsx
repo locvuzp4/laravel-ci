@@ -1,7 +1,7 @@
 import React from 'react'
 import { router } from '@inertiajs/react'
 
-import { Document, PlayIcon } from '@/Components/Icons'
+import { Document, HtmlIcon, PlayIcon } from '@/Components/Icons'
 import SideItem from '@/Components/Layout/Sidebar/SideItem'
 import BuildHistory from '@/Components/Layout/Sidebar/BuildHistory'
 import { SideMenu, SideSection } from '@/Components/Layout/Sidebar/SideSection'
@@ -29,6 +29,13 @@ export default function ProjectDetailSideBar({ builds }: { builds?: IBuildLog[] 
                     title="Status"
                     href={`/project/${projectId}`}
                     routeName="project.detail"
+                />
+
+                <SideItem
+                    icon={<HtmlIcon />}
+                    title="Changes"
+                    href={`/project/${projectId}/change`}
+                    routeName="project.change"
                 />
 
                 <SideItem

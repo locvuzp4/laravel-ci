@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use App\Models\Build;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -26,6 +27,14 @@ class ProjectController extends Controller
             'last_build' => $project->last_build()->first(),
             'last_success_build' => $project->last_success_build(),
             'last_failed_build' => $project->last_failed_build(),
+        ]);
+    }
+
+    public function change(Request $request)
+    {
+        return Inertia::render('Project/Change', [
+            'builds' => Build::where('project_id', $request->id)->whereNot('webhook_payload', null)->orderBy('id', 'desc')->paginate(10),
+            'project' => Project::selectDefault()->where('id', $request->id)->first(),
         ]);
     }
 }

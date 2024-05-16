@@ -23,6 +23,13 @@ class BuildController extends Controller
         ]);
     }
 
+    public function change(Request $request)
+    {
+        return Inertia::render('Build/Change', [
+            'build' => $this->getBuildLog($request->buildId),
+        ]);
+    }
+
     private function getBuildLog($buildId)
     {
         return Build::with('project:id,name')->selectDetail()->where('id', $buildId)->first();

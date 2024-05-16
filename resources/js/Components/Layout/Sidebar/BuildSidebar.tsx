@@ -1,7 +1,7 @@
 import React from 'react'
 
 import { IBuildLog } from '@/types/project'
-import { ArrowRightIcon, ConsoleIcon, Document } from '@/Components/Icons'
+import { ArrowRightIcon, ConsoleIcon, Document, HtmlIcon } from '@/Components/Icons'
 import SideItem from '@/Components/Layout/Sidebar/SideItem'
 import { SideMenu, SideSection } from '@/Components/Layout/Sidebar/SideSection'
 import BuildHistory from '@/Components/Layout/Sidebar/BuildHistory'
@@ -24,6 +24,13 @@ export default function BuildSidebar({ builds }: Props) {
                     title="Status"
                     href={`/build/${projectId}/${buildId}`}
                     routeName="build.detail"
+                />
+
+                <SideItem
+                    icon={<HtmlIcon />}
+                    title="Changes"
+                    href={`/build/${projectId}/${buildId}/change`}
+                    routeName="build.change"
                 />
 
                 <SideItem
