@@ -166,9 +166,16 @@ class Build extends Model
 
     private function getCommitsList(): array
     {
+        $webhook = $this->webhook_payload;
+
+        if(empty($webhook))
+        {
+            return [];
+        }
+
         $commits = [];
 
-        foreach (array_slice($this->webhook_payload['commits'], 0, 10) as $commit) {
+        foreach (array_slice($webhook['commits'], 0, 10) as $commit) {
             array_push($commits, array(
                 'type' => 'rich_text_section',
                 'elements' => array(
