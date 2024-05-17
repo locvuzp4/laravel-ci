@@ -1,23 +1,16 @@
 import React from 'react'
-import { router } from '@inertiajs/react'
 
 import { Document, HtmlIcon, PlayIcon } from '@/Components/Icons'
 import SideItem from '@/Components/Layout/Sidebar/SideItem'
 import BuildHistory from '@/Components/Layout/Sidebar/BuildHistory'
 import { SideMenu, SideSection } from '@/Components/Layout/Sidebar/SideSection'
 import { IBuildLog } from '@/types/project'
-import { startBuild } from '@/Actions/project'
+import useStartBuild from '@/Hooks/useStartBuild'
 
 export default function ProjectDetailSideBar({ builds }: { builds?: IBuildLog[] }) {
     const projectId = route().params.id as string
 
-    const onStartBuild = async () => {
-        const response = await startBuild(parseInt(projectId))
-
-        if (response) {
-            router.replace(`/build/${projectId}/${response.build_id}/log`)
-        }
-    }
+    const [onStartBuild] = useStartBuild()
 
     if (!projectId) return null
 
@@ -43,7 +36,7 @@ export default function ProjectDetailSideBar({ builds }: { builds?: IBuildLog[] 
                     title="Build Now"
                     href={`/project/${projectId}/build`}
                     routeName="project.build"
-                    clickAction={onStartBuild}
+                    clickAction={() => onStartBuild(projectId)}
                 />
             </SideMenu>
 

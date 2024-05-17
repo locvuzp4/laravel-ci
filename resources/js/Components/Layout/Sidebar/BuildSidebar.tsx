@@ -1,10 +1,11 @@
 import React from 'react'
 
 import { IBuildLog } from '@/types/project'
-import { ArrowRightIcon, ConsoleIcon, Document, HtmlIcon } from '@/Components/Icons'
+import { ArrowRightIcon, ConsoleIcon, Document, HtmlIcon, PlayIcon } from '@/Components/Icons'
 import SideItem from '@/Components/Layout/Sidebar/SideItem'
 import { SideMenu, SideSection } from '@/Components/Layout/Sidebar/SideSection'
 import BuildHistory from '@/Components/Layout/Sidebar/BuildHistory'
+import useStartBuild from '@/Hooks/useStartBuild'
 
 type Props = {
     builds?: IBuildLog[]
@@ -13,6 +14,8 @@ type Props = {
 export default function BuildSidebar({ builds }: Props) {
     const projectId = route().params.projectId as string
     const buildId = route().params.buildId as string
+
+    const [onStartBuild] = useStartBuild()
 
     if (!projectId || !buildId) return null
 
@@ -38,6 +41,14 @@ export default function BuildSidebar({ builds }: Props) {
                     title="Console Output"
                     href={`/build/${projectId}/${buildId}/log`}
                     routeName="build.log"
+                />
+
+                <SideItem
+                    icon={<PlayIcon />}
+                    title="Build Now"
+                    href={`/project/${projectId}/build`}
+                    routeName="build.start"
+                    clickAction={() => onStartBuild(projectId)}
                 />
 
                 <SideItem
