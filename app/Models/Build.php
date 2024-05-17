@@ -112,6 +112,17 @@ class Build extends Model
                                 'type' => 'mrkdwn',
                                 'text' => $this->getLogUrl(),
                             )
+                        ),
+                        array(
+                            'type' => 'section',
+                            'text' => array(
+                                'type' => 'plain_text',
+                                'text' => 'Commits',
+                            )
+                        ),
+                        array(
+                            "type" => "rich_text",
+                            "elements" => $this->getCommitsList(),
                         )
                     )
                 )
@@ -151,5 +162,54 @@ class Build extends Model
     private function getPusherName(): string
     {
         return $this->webhook_payload ? ' by '.$this->webhook_payload['pusher']['name'] : '';
+    }
+
+    private function getCommitsList(): array
+    {
+        $commits = [];
+
+        foreach (array_slice($this->webhook_payload['commits'], 0, 10) as $commit) {
+            array_push($commits, array(
+                'type' => 'rich_text_section',
+                'elements' => array(
+                    array(
+                        'type' => 'link',
+                        'url' => $commit['url'],
+                        'text' => $commit['message'],
+                    )
+                )
+            ));
+
+            array_push($commits, array(
+                'type' => 'rich_text_list',
+                'style' => 'bullet',
+                'elements' => array(
+                    ...$this->getFileChange($commit['added']),
+                    ...$this->getFileChange($commit['modified']),
+                    ...$this->getFileChange($commit['removed']),
+                ),
+            ));
+        }
+
+        return $commits;
+    }
+
+    private function getFileChange(array $changes): array
+    {
+        $fileChanges = [];
+
+        foreach(array_slice($changes, 0, 10) as $file) {
+            array_push($fileChanges, array(
+                'type' => 'rich_text_section',
+                'elements' => array(
+                    array(
+                        "type" => "text",
+                        "text" => $file,
+                    )
+                ),
+            ));
+        }
+
+        return $fileChanges;
     }
 }
