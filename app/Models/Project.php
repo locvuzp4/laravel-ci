@@ -16,6 +16,7 @@ class Project extends Model
         'branch',
         'directory',
         'command',
+        'path',
     ];
 
     protected $appends = [

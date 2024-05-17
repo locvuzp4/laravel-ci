@@ -71,6 +71,19 @@ class DeployProject implements ShouldQueue
 
     private function getCommand()
     {
-        return implode("\n", $this->build->project->command);
+        $command = implode("\n", $this->build->project->command);
+
+        if($this->build->project->path)
+        {
+            // add path to command
+            $command .= "\n"."echo PATH=\"".$this->build->project->path.":\$PATH\"";
+
+            // health check
+            $command .= "\n"."echo \$PATH";
+        }
+
+        \Log::info($command);
+
+        return $command;
     }
 }
