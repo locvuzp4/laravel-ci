@@ -79,7 +79,7 @@ class DeployProject implements ShouldQueue
             $command .= "\n"."export PATH=\"".$this->build->project->path.":\$PATH\"";
 
             // health check
-            $command .= "\n"."echo \$PATH";
+            // $command .= "\n"."echo \$PATH";
         }
 
         $command .= "\n" . implode("\n", $this->build->project->command);
