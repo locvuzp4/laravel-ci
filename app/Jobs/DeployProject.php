@@ -63,6 +63,9 @@ class DeployProject implements ShouldQueue
             fclose($pipes[2]);
         }
 
+        // \Log::info('=====> exit code:');
+        // \Log::info(proc_get_status($process)['exitcode']);
+
         // get exit code
         $isSuccess = proc_get_status($process)['exitcode'] === 0;
 
