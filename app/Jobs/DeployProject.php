@@ -87,7 +87,7 @@ class DeployProject implements ShouldQueue
 
         $command .= "\n" . implode("\n", $this->build->project->command);
 
-        \Log::info($command);
+        // \Log::info($command);
 
         return $command;
     }

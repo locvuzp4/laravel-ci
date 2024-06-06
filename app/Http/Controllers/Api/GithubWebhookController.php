@@ -12,10 +12,13 @@ class GithubWebhookController extends Controller
     {
         $payload = $request->all();
 
-        \Log::info('Github webhook', $payload);
-
         $repository = $request['repository']['ssh_url'];
         $ref = $request['ref'];
+
+        \Log::info('Github webhook', [
+            'repository' => $repository,
+            'branch' => $this->getBrandName($ref),
+        ]);
 
         $projects = Project::where('repository', $repository)
                             ->where('branch', $this->getBrandName($ref))

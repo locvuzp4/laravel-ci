@@ -44,8 +44,8 @@ class ProjectScanCommand extends Command
 
                 $project['directory'] = $cleanPath;
                 $project['name'] = basename($cleanPath);
-                $project['repository'] = Process::run("cd ".$cleanPath." && git remote get-url origin")->output();
-                $project['branch'] = Process::run("cd ".$cleanPath." && git branch --show-current")->output();
+                $project['repository'] = preg_replace('/\n/', '', Process::run("cd ".$cleanPath." && git remote get-url origin")->output());
+                $project['branch'] = preg_replace('/\n/', '', Process::run("cd ".$cleanPath." && git branch --show-current")->output());
                 $project['command'] = ["git pull"];
 
                 Project::create($project);
