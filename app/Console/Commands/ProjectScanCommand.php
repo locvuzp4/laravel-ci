@@ -28,7 +28,7 @@ class ProjectScanCommand extends Command
      */
     public function handle()
     {
-        $getPathsCommand = "find /home/thdeathz/intern -name .git";
+        $getPathsCommand = "find /home/quanlv -name .git && find /var/www -name .git";
 
         Process::run($getPathsCommand, function (string $type, string $output) {
             $paths = explode("\n", $output);
