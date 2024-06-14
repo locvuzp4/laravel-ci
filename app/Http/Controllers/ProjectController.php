@@ -13,7 +13,7 @@ class ProjectController extends Controller
     public function index()
     {
         return Inertia::render('Dashboard', [
-            'projects' => Project::selectDefault()->orderBy('id', 'desc')->paginate(20),
+            'projects' => Project::selectDefault()->orderBy('id', 'desc')->paginate(200),
         ]);
     }
 
