@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Jobs\DeployProject;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -98,5 +99,17 @@ class Project extends Model
     private function getFinishedAtBuildTime($finished_at)
     {
         return $finished_at ? \Carbon\Carbon::parse($finished_at)->diffForHumans() : null;
+    }
+
+    protected function command(): Attribute
+    {
+        return Attribute::make(
+            get: function ($value) {
+                return implode("\n", json_decode($value, true));
+            },
+            set: function ($value) {
+                return json_encode(explode("\n", $value));
+            },
+        );
     }
 }

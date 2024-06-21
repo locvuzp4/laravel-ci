@@ -14,8 +14,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/', [ProjectController::class, 'index'])->name('dashboard');
 
     Route::prefix('project')->group(function () {
+        Route::get('/create', [ProjectController::class, 'create'])->name('project.create');
+        Route::post('/store', [ProjectController::class, 'store'])->name('project.store');
         Route::get('/{id}', [ProjectController::class, 'show'])->name('project.detail');
         Route::get('/{id}/change', [ProjectController::class, 'change'])->name('project.change');
+        Route::get('/{id}/edit', [ProjectController::class, 'edit'])->name('project.edit');
+        Route::put('/{id}/update', [ProjectController::class, 'update'])->name('project.update');
     });
 
     Route::prefix('build/{projectId}')->group(function () {

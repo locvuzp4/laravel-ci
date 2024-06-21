@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ProjectStoreRequest;
+use App\Http\Requests\ProjectUpdateRequest;
 use App\Models\Project;
 use App\Models\Build;
 use Illuminate\Http\Request;
@@ -16,7 +18,16 @@ class ProjectController extends Controller
             'projects' => Project::selectDefault()->orderBy('id', 'desc')->paginate(200),
         ]);
     }
+    public function create()
+    {
+        return Inertia::render('Project/Create');
+    }
 
+    public function store(ProjectStoreRequest $request)
+    {
+        Project::create($request->all());
+        return redirect()->route('dashboard')->with('status', 'project-saved');
+    }
     public function show(Request $request)
     {
         $project = Project::selectDefault()->where('id', $request->id)->first();
@@ -36,5 +47,21 @@ class ProjectController extends Controller
             'builds' => Build::where('project_id', $request->id)->whereNot('webhook_payload', null)->orderBy('id', 'desc')->paginate(10),
             'project' => Project::selectDefault()->where('id', $request->id)->first(),
         ]);
+    }
+
+    public function edit(Request $request)
+    {
+        return Inertia::render('Project/Edit',[
+            'builds' => Build::where('project_id', $request->id)->whereNot('webhook_payload', null)->orderBy('id', 'desc')->paginate(10),
+            'project' => Project::where('id', $request->id)->first(),
+        ]);
+    }
+
+    public function update(ProjectUpdateRequest $request)
+    {
+        $project = Project::findOrFail($request->id);
+        $project->update($request->all());
+
+        return redirect()->route('project.edit',$project->id)->with('status', 'project-updated');
     }
 }

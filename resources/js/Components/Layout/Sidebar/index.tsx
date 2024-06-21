@@ -6,6 +6,8 @@ import BuildSidebar from './BuildSidebar'
 export default function Sidebar({ builds }: { builds?: IBuildLog[] }) {
     const currentRoute = route().current()
 
+    if (currentRoute?.includes('create')) return <HomeSideBar />
+
     if (currentRoute?.includes('project')) return <ProjectDetailSideBar builds={builds} />
 
     if (currentRoute?.includes('build')) return <BuildSidebar builds={builds} />

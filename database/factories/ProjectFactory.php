@@ -21,7 +21,10 @@ class ProjectFactory extends Factory
             'repository' => fake()->url(),
             'branch' => 'main',
             'directory' => fake()->word(),
-            'command' => fake()->sentence(),
+            'command' => [
+                fake()->sentence(),
+                fake()->sentence()
+            ],
         ];
     }
 }

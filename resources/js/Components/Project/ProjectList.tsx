@@ -21,7 +21,6 @@ export default function ProjectList({ projects }: Props) {
 
     return (
         <div className="w-full">
-            <>{console.log('==> something new', projects)}</>
             <DefaultTable
                 columns={[
                     {

@@ -55,3 +55,18 @@ export interface IStartBuildResponse {
     message: string
     build_id: number
 }
+
+export interface IProjectEditPageProps {
+    builds: {
+        data: IBuildLogDetail[]
+    }
+    project: {
+        id: number
+        name: string
+        repository: string
+        branch: string
+        directory: string
+        command: string
+        path?: string
+    }
+}

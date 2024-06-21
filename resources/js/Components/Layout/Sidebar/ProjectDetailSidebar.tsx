@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { Document, HtmlIcon, PlayIcon } from '@/Components/Icons'
+import { Document, HtmlIcon, PlayIcon, SettingIcon } from '@/Components/Icons'
 import SideItem from '@/Components/Layout/Sidebar/SideItem'
 import BuildHistory from '@/Components/Layout/Sidebar/BuildHistory'
 import { SideMenu, SideSection } from '@/Components/Layout/Sidebar/SideSection'
@@ -37,6 +37,13 @@ export default function ProjectDetailSideBar({ builds }: { builds?: IBuildLog[] 
                     href={`/project/${projectId}/build`}
                     routeName="project.build"
                     clickAction={() => onStartBuild(projectId)}
+                />
+
+                <SideItem
+                    icon={<SettingIcon />}
+                    title="Configure"
+                    href={`/project/${projectId}/edit`}
+                    routeName="project.edit"
                 />
             </SideMenu>
 
