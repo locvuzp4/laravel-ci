@@ -1,12 +1,12 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout'
 import { Head, useForm, usePage } from '@inertiajs/react'
 import { PageProps } from '@/types'
-import { FormEventHandler } from 'react'
+import { FormEventHandler, useState } from 'react'
 import InputLabel from '@/Components/InputLabel'
 import TextInput from '@/Components/TextInput'
 import InputError from '@/Components/InputError'
-import TextareaInput from '@/Components/TextareaInput'
 import { Button } from '@/Components/Button'
+import { PlusIcon, TrashIcon } from '@/Components/Icons'
 
 export default function Dashboard() {
     const user = usePage<PageProps>().props.auth.user
@@ -20,9 +20,27 @@ export default function Dashboard() {
         repository: '',
         branch: '',
         directory: '',
-        command: '',
+        command: [''],
         path: ''
     })
+
+    const [commandInputs, setCommandInputs] = useState<string[]>(data.command)
+
+    const updateCommandInputs = (newCommands: string[]) => {
+        setCommandInputs(newCommands)
+        setData('command', newCommands)
+    }
+
+    const addCommandInput = () => {
+        const newCommands = [...commandInputs, '']
+        updateCommandInputs(newCommands)
+    }
+
+    const removeCommandInput = (index: number) => {
+        const newCommands = [...commandInputs]
+        newCommands.splice(index, 1)
+        updateCommandInputs(newCommands)
+    }
 
     return (
         <AuthenticatedLayout
@@ -94,16 +112,28 @@ export default function Dashboard() {
 
                     <div>
                         <InputLabel htmlFor="command" value="Command" />
-
-                        <TextareaInput
-                            id="command"
-                            className="mt-1 block w-full"
-                            value={data.command}
-                            onChange={(e) => setData('command', e.target.value)}
-                            required
-                        />
-
+                        {commandInputs.map((cmd, index) => (
+                            <div key={index} className="flex flex-row mt-2">
+                                <TextInput
+                                    id={`command_${index}`}
+                                    className="block w-full"
+                                    value={cmd}
+                                    onChange={(e) => {
+                                        const newCommands = [...commandInputs]
+                                        newCommands[index] = e.target.value
+                                        updateCommandInputs(newCommands)
+                                    }}
+                                    required
+                                />
+                                <Button type="button" onClick={() => removeCommandInput(index)}>
+                                    <TrashIcon />
+                                </Button>
+                            </div>
+                        ))}
                         <InputError className="mt-2" message={errors.command} />
+                        <Button className="mt-2" type="button" onClick={addCommandInput}>
+                            <PlusIcon />
+                        </Button>
                     </div>
 
                     <div>

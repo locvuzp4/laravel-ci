@@ -9,16 +9,11 @@ import InputError from '@/Components/InputError'
 import InputLabel from '@/Components/InputLabel'
 import TextInput from '@/Components/TextInput'
 import { Button } from '@/Components/Button'
-import { FormEventHandler } from 'react'
-import TextareaInput from '@/Components/TextareaInput'
+import { FormEventHandler, useState } from 'react'
+import { PlusIcon, TrashIcon } from '@/Components/Icons'
 
 export default function ProjectEdit({ builds, project }: IProjectEditPageProps) {
     const user = usePage<PageProps>().props.auth.user
-    const submit: FormEventHandler = (e) => {
-        e.preventDefault()
-        put(route('project.update', project.id))
-    }
-
     const { data, setData, put, errors, processing, recentlySuccessful } = useForm({
         id: project.id,
         name: project.name,
@@ -28,6 +23,27 @@ export default function ProjectEdit({ builds, project }: IProjectEditPageProps) 
         command: project.command,
         path: project.path ?? ''
     })
+    const [commandInputs, setCommandInputs] = useState<string[]>(data.command)
+
+    const updateCommandInputs = (newCommands: string[]) => {
+        setCommandInputs(newCommands)
+        setData('command', newCommands)
+    }
+
+    const addCommandInput = () => {
+        const newCommands = [...commandInputs, '']
+        updateCommandInputs(newCommands)
+    }
+
+    const removeCommandInput = (index: number) => {
+        const newCommands = [...commandInputs]
+        newCommands.splice(index, 1)
+        updateCommandInputs(newCommands)
+    }
+    const submit: FormEventHandler = (e) => {
+        e.preventDefault()
+        put(route('project.update', project.id))
+    }
 
     return (
         <AuthenticatedLayout
@@ -100,16 +116,28 @@ export default function ProjectEdit({ builds, project }: IProjectEditPageProps) 
 
                     <div>
                         <InputLabel htmlFor="command" value="Command" />
-
-                        <TextareaInput
-                            id="command"
-                            className="mt-1 block w-full"
-                            value={data.command}
-                            onChange={(e) => setData('command', e.target.value)}
-                            required
-                        />
-
+                        {commandInputs.map((cmd, index) => (
+                            <div key={index} className="flex flex-row mt-2">
+                                <TextInput
+                                    id={`command_${index}`}
+                                    className="block w-full"
+                                    value={cmd}
+                                    onChange={(e) => {
+                                        const newCommands = [...commandInputs]
+                                        newCommands[index] = e.target.value
+                                        updateCommandInputs(newCommands)
+                                    }}
+                                    required
+                                />
+                                <Button type="button" onClick={() => removeCommandInput(index)}>
+                                    <TrashIcon />
+                                </Button>
+                            </div>
+                        ))}
                         <InputError className="mt-2" message={errors.command} />
+                        <Button className="mt-2" type="button" onClick={addCommandInput}>
+                            <PlusIcon />
+                        </Button>
                     </div>
 
                     <div>

@@ -66,7 +66,7 @@ export interface IProjectEditPageProps {
         repository: string
         branch: string
         directory: string
-        command: string
+        command: string[]
         path?: string
     }
 }
