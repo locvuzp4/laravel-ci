@@ -101,15 +101,15 @@ class Project extends Model
         return $finished_at ? \Carbon\Carbon::parse($finished_at)->diffForHumans() : null;
     }
 
-    protected function command(): Attribute
-    {
-        return Attribute::make(
-            get: function ($value) {
-                return implode("\n", json_decode($value, true));
-            },
-            set: function ($value) {
-                return json_encode(explode("\n", $value));
-            },
-        );
-    }
+    // protected function command(): Attribute
+    // {
+    //     return Attribute::make(
+    //         get: function ($value) {
+    //             return implode("\n", json_decode($value, true));
+    //         },
+    //         set: function ($value) {
+    //             return json_encode(explode("\n", $value));
+    //         },
+    //     );
+    // }
 }
