@@ -102,5 +102,33 @@ class Project extends Model
         return $finished_at ? \Carbon\Carbon::parse($finished_at)->diffForHumans() : null;
     }
 
+    public function getCommand()
+    {
+        $command = "";
+
+        $command .= "cd $this->directory";
+        $command .= "\n";
+
+        if($this->path)
+        {
+            $command .= "export PATH=\"".$this->path.":\$PATH\"";
+            $command .= "\n";
+           
+        }
+
+        $command .= implode("\n", $this->command);
+
+        \Log::info($command);
+        
+        if ($this->hostname) {
+            $sshCommand = "ssh $this->hostname << 'EOF'";
+            $sshCommand .= "\n";
+            $sshCommand .= $command;
+            $sshCommand .= "\nEOF";
+            return $sshCommand;
+        }
+
+        return $command;
+    }
 
 }
