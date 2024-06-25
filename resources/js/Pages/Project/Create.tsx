@@ -19,6 +19,7 @@ export default function Dashboard() {
         name: '',
         repository: '',
         branch: '',
+        hostname: '',
         directory: '',
         command: [''],
         path: ''
@@ -91,6 +92,19 @@ export default function Dashboard() {
                             value={data.branch}
                             onChange={(e) => setData('branch', e.target.value)}
                             required
+                        />
+
+                        <InputError className="mt-2" message={errors.branch} />
+                    </div>
+
+                    <div>
+                        <InputLabel htmlFor="hostname" value="Hostname" />
+
+                        <TextInput
+                            id="hostname"
+                            className="mt-1 block w-full"
+                            value={data.hostname}
+                            onChange={(e) => setData('hostname', e.target.value)}
                         />
 
                         <InputError className="mt-2" message={errors.branch} />

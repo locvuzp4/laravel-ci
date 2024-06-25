@@ -19,6 +19,7 @@ export default function ProjectEdit({ builds, project }: IProjectEditPageProps) 
         name: project.name,
         repository: project.repository,
         branch: project.branch,
+        hostname: project.hostname ?? '',
         directory: project.directory,
         command: project.command,
         path: project.path ?? ''
@@ -95,6 +96,19 @@ export default function ProjectEdit({ builds, project }: IProjectEditPageProps) 
                             value={data.branch}
                             onChange={(e) => setData('branch', e.target.value)}
                             required
+                        />
+
+                        <InputError className="mt-2" message={errors.branch} />
+                    </div>
+
+                    <div>
+                        <InputLabel htmlFor="hostname" value="Hostname" />
+
+                        <TextInput
+                            id="hostName"
+                            className="mt-1 block w-full"
+                            value={data.hostname}
+                            onChange={(e) => setData('hostname', e.target.value)}
                         />
 
                         <InputError className="mt-2" message={errors.branch} />

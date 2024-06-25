@@ -15,6 +15,7 @@ class Project extends Model
         'name',
         'repository',
         'branch',
+        'hostname',
         'directory',
         'command',
         'path',

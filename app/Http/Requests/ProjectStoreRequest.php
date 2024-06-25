@@ -25,9 +25,10 @@ class ProjectStoreRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'repository' => ['required', 'string', 'max:255'],
             'branch' => ['required', 'string', 'max:255'],
+            'hostname' => ['nullable', 'string', 'max:255'],
             'directory' => ['required', 'string', 'max:255'],
             'command' => ['required','array'],
-            'path' => ['max:255'],
+            'path' => ['max:255', 'string', 'nullable'],
         ];
     }
 }
