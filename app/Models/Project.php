@@ -121,7 +121,7 @@ class Project extends Model
         \Log::info($command);
         
         if ($this->hostname) {
-            $sshCommand = "ssh $this->hostname << 'EOF'";
+            $sshCommand = "ssh $this->hostname -T << 'EOF'";
             $sshCommand .= "\n";
             $sshCommand .= $command;
             $sshCommand .= "\nEOF";
