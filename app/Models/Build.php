@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Models;
+use Illuminate\Support\Facades\Auth;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -161,7 +162,12 @@ class Build extends Model
 
     private function getPusherName(): string
     {
-        return $this->webhook_payload ? ' by '.$this->webhook_payload['pusher']['name'] : '';
+        if(empty($this->webhook_payload))
+        {
+            return ' by '.Auth::user()->name;
+        }
+
+        return ' by '.$this->webhook_payload['pusher']['name'];
     }
 
     private function getCommitsList(): array
