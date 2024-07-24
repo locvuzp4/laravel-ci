@@ -50,9 +50,9 @@ class Build extends Model
         return \Carbon\Carbon::parse($this->finished_at)->diffForHumans();
     }
 
-    public function start(): void
+    public function start($user): void
     {
-        $message = 'Start deploy '.$this->project->name.' - #'.$this->id.$this->getPusherName();
+        $message = 'Start deploy '.$this->project->name.' - #'.$this->id.$this->getPusherName($user);
 
         $this->message($message."\n");
         $this->notifyToSlack($message);
@@ -160,14 +160,19 @@ class Build extends Model
         return '(<'.config('app.url').'/build/'.$this->project->id.'/'.$this->id.'/log|Open log>)';
     }
 
-    private function getPusherName(): string
+    private function getPusherName($user): string
     {
-        if(empty($this->webhook_payload))
+        if($this->webhook_payload)
         {
-            return ' by '.Auth::user()->name;
+            return ' by '.$this->webhook_payload['pusher']['name'];
         }
 
-        return ' by '.$this->webhook_payload['pusher']['name'];
+        if($user)
+        {
+            return ' by '.$user;
+        }
+
+        return '';
     }
 
     private function getCommitsList(): array

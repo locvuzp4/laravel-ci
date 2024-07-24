@@ -16,6 +16,8 @@ class DeployProject implements ShouldQueue
 
     protected $build;
 
+    protected $user;
+
     protected $descriptorspec = [
         0 => ['pipe', 'r'],  // stdin
         1 => ['pipe', 'w'],  // stdout
@@ -25,9 +27,10 @@ class DeployProject implements ShouldQueue
     /**
      * Create a new job instance.
      */
-    public function __construct(Build $build)
+    public function __construct(Build $build, $user)
     {
         $this->build = $build;
+        $this->user = $user;
     }
 
     /**
@@ -35,7 +38,7 @@ class DeployProject implements ShouldQueue
      */
     public function handle(): void
     {
-        $this->build->start();
+        $this->build->start($this->user);
 
         // init resource process
         $process = proc_open($this->build->project->getCommand(),

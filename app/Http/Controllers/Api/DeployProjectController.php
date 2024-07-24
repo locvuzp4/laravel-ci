@@ -11,7 +11,7 @@ class DeployProjectController extends Controller
     public function build(Request $request)
     {
         $project = Project::selectToBuild()->findOrFail($request->project_id);
-        $buildId = $project->build();
+        $buildId = $project->build(null, auth()->user()->email);
 
         return response()->json([
             'message' => 'Build started',

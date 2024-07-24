@@ -50,14 +50,14 @@ class Project extends Model
         );
     }
 
-    public function build($webhook_payload = null)
+    public function build($webhook_payload = null, $user = null)
     {
         $build = Build::create([
             'project_id' => $this->id,
             'webhook_payload' => $webhook_payload,
         ]);
 
-        DeployProject::dispatch($build);
+        DeployProject::dispatch($build, $user);
 
         return $build->id;
     }
@@ -113,13 +113,13 @@ class Project extends Model
         {
             $command .= "export PATH=\"".$this->path.":\$PATH\"";
             $command .= "\n";
-           
+
         }
 
         $command .= implode("\n", $this->command);
 
         \Log::info($command);
-        
+
         if ($this->hostname) {
             $sshCommand = "ssh $this->hostname -T << 'EOF'";
             $sshCommand .= "\n";
