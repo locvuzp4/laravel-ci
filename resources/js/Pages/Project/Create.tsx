@@ -8,8 +8,9 @@ import TextInput from '@/Components/TextInput'
 import InputError from '@/Components/InputError'
 import { Button } from '@/Components/Button'
 import { DragDropIcon, PlusIcon, TrashIcon } from '@/Components/Icons'
+import { IProjectCreatePageProps } from '@/types/project'
 
-export default function Dashboard() {
+export default function Dashboard({ project }: IProjectCreatePageProps) {
     const user = usePage<PageProps>().props.auth.user
     const submit: FormEventHandler = (e) => {
         e.preventDefault()
@@ -17,13 +18,13 @@ export default function Dashboard() {
     }
 
     const { data, setData, post, errors, processing } = useForm({
-        name: '',
-        repository: '',
-        branch: '',
-        hostname: '',
-        directory: '',
-        command: [''],
-        path: ''
+        name: project?.name || '',
+        repository: project?.repository || '',
+        branch: project?.branch || '',
+        hostname: project?.hostname || '',
+        directory: project?.directory || '',
+        command: project?.command || [''],
+        path: project?.path || ''
     })
 
     const [commandInputs, setCommandInputs] = useState<string[]>(data.command)

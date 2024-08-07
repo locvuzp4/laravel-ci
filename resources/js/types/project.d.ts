@@ -71,3 +71,16 @@ export interface IProjectEditPageProps {
         path?: string
     }
 }
+
+export interface IProjectCreatePageProps {
+    project: {
+        id: number
+        name: string
+        repository: string
+        branch: string
+        hostname?: string
+        directory: string
+        command: string[]
+        path?: string
+    }
+}

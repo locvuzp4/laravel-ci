@@ -18,9 +18,15 @@ class ProjectController extends Controller
             'projects' => Project::selectDefault()->orderBy('id', 'desc')->paginate(200),
         ]);
     }
-    public function create()
+    public function create(Request $request)
     {
-        return Inertia::render('Project/Create');
+        $projectClone = null;
+        if ($request->fromProjectId) {
+            $projectClone = Project::findOrFail($request->fromProjectId);
+        }
+        return Inertia::render('Project/Create', [
+            'project'=> $projectClone
+        ]);
     }
 
     public function store(ProjectStoreRequest $request)

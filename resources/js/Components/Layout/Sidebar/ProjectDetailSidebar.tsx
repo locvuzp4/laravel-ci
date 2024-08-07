@@ -6,6 +6,7 @@ import BuildHistory from '@/Components/Layout/Sidebar/BuildHistory'
 import { SideMenu, SideSection } from '@/Components/Layout/Sidebar/SideSection'
 import { IBuildLog } from '@/types/project'
 import useStartBuild from '@/Hooks/useStartBuild'
+import SideItemBlankLink from './SideItemBlankLink'
 
 export default function ProjectDetailSideBar({ builds }: { builds?: IBuildLog[] }) {
     const projectId = route().params.id as string
@@ -44,6 +45,13 @@ export default function ProjectDetailSideBar({ builds }: { builds?: IBuildLog[] 
                     title="Configure"
                     href={`/project/${projectId}/edit`}
                     routeName="project.edit"
+                />
+
+                <SideItemBlankLink
+                    icon={<SettingIcon />}
+                    title="Create Clone"
+                    href={`/project/create?fromProjectId=${projectId}`}
+                    routeName="project.create"
                 />
             </SideMenu>
 
