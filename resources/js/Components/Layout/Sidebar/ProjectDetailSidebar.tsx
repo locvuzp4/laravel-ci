@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { Document, HtmlIcon, PlayIcon, SettingIcon } from '@/Components/Icons'
+import { CloneIcon, Document, HtmlIcon, PlayIcon, SettingIcon } from '@/Components/Icons'
 import SideItem from '@/Components/Layout/Sidebar/SideItem'
 import BuildHistory from '@/Components/Layout/Sidebar/BuildHistory'
 import { SideMenu, SideSection } from '@/Components/Layout/Sidebar/SideSection'
@@ -48,7 +48,7 @@ export default function ProjectDetailSideBar({ builds }: { builds?: IBuildLog[] 
                 />
 
                 <SideItemBlankLink
-                    icon={<SettingIcon />}
+                    icon={<CloneIcon />}
                     title="Create Clone"
                     href={`/project/create?fromProjectId=${projectId}`}
                     routeName="project.create"
