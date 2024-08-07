@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Head, useForm, usePage } from '@inertiajs/react'
-
+import { DragDropContext, Droppable, Draggable, DropResult } from 'react-beautiful-dnd'
 import { PageProps } from '@/types'
 import { IProjectEditPageProps } from '@/types/project'
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout'
@@ -10,7 +10,7 @@ import InputLabel from '@/Components/InputLabel'
 import TextInput from '@/Components/TextInput'
 import { Button } from '@/Components/Button'
 import { FormEventHandler, useState } from 'react'
-import { PlusIcon, TrashIcon } from '@/Components/Icons'
+import { DragDropIcon, PlusIcon, TrashIcon } from '@/Components/Icons'
 
 export default function ProjectEdit({ builds, project }: IProjectEditPageProps) {
     const user = usePage<PageProps>().props.auth.user
@@ -39,6 +39,15 @@ export default function ProjectEdit({ builds, project }: IProjectEditPageProps) 
     const removeCommandInput = (index: number) => {
         const newCommands = [...commandInputs]
         newCommands.splice(index, 1)
+        updateCommandInputs(newCommands)
+    }
+    const onDragEnd = (result: DropResult) => {
+        if (!result.destination) {
+            return
+        }
+        const newCommands = Array.from(commandInputs)
+        const [movedCommand] = newCommands.splice(result.source.index, 1)
+        newCommands.splice(result.destination.index, 0, movedCommand)
         updateCommandInputs(newCommands)
     }
     const submit: FormEventHandler = (e) => {
@@ -130,24 +139,45 @@ export default function ProjectEdit({ builds, project }: IProjectEditPageProps) 
 
                     <div>
                         <InputLabel htmlFor="command" value="Command" />
-                        {commandInputs.map((cmd, index) => (
-                            <div key={index} className="flex flex-row mt-2">
-                                <TextInput
-                                    id={`command_${index}`}
-                                    className="block w-full"
-                                    value={cmd}
-                                    onChange={(e) => {
-                                        const newCommands = [...commandInputs]
-                                        newCommands[index] = e.target.value
-                                        updateCommandInputs(newCommands)
-                                    }}
-                                    required
-                                />
-                                <Button type="button" onClick={() => removeCommandInput(index)}>
-                                    <TrashIcon />
-                                </Button>
-                            </div>
-                        ))}
+                        <DragDropContext onDragEnd={onDragEnd}>
+                            <Droppable droppableId="commands">
+                                {(providedDroppable) => (
+                                    <div {...providedDroppable.droppableProps} ref={providedDroppable.innerRef}>
+                                        {commandInputs.map((cmd, index) => (
+                                            <Draggable key={index} draggableId={`command-${index}`} index={index}>
+                                                {(providedDraggable) => (
+                                                    <div
+                                                        ref={providedDraggable.innerRef}
+                                                        {...providedDraggable.draggableProps}
+                                                        {...providedDraggable.dragHandleProps}
+                                                        className="flex flex-row items-center mt-2"
+                                                    >
+                                                        <TextInput
+                                                            id={`command_${index}`}
+                                                            className="block w-full"
+                                                            value={cmd}
+                                                            onChange={(e) => {
+                                                                const newCommands = [...commandInputs]
+                                                                newCommands[index] = e.target.value
+                                                                updateCommandInputs(newCommands)
+                                                            }}
+                                                            required
+                                                        />
+                                                        <Button type="button" onClick={() => removeCommandInput(index)}>
+                                                            <TrashIcon />
+                                                        </Button>
+                                                        <div className="ml-2">
+                                                            <DragDropIcon />
+                                                        </div>
+                                                    </div>
+                                                )}
+                                            </Draggable>
+                                        ))}
+                                        {providedDroppable.placeholder}
+                                    </div>
+                                )}
+                            </Droppable>
+                        </DragDropContext>
                         <InputError className="mt-2" message={errors.command} />
                         <Button className="mt-2" type="button" onClick={addCommandInput}>
                             <PlusIcon />

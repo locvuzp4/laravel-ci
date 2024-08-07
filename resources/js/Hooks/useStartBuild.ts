@@ -1,9 +1,9 @@
-import { router } from "@inertiajs/react"
+import { router } from '@inertiajs/react'
 
-import { startBuild } from "@/Actions/project"
+import { startBuild } from '@/Actions/project'
 
 const useStartBuild = () => {
-  const onStartBuild = async (projectId: string) => {
+    const onStartBuild = async (projectId: string) => {
         const response = await startBuild(parseInt(projectId))
 
         if (response) {
@@ -11,7 +11,7 @@ const useStartBuild = () => {
         }
     }
 
-  return [onStartBuild]
+    return [onStartBuild]
 }
 
 export default useStartBuild
