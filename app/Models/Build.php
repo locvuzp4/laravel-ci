@@ -134,7 +134,7 @@ class Build extends Model
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
-        CURLOPT_URL => 'https://hooks.slack.com/services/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',
+        CURLOPT_URL => 'https://hooks.slack.com/services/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',
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_ENCODING => '',
         CURLOPT_MAXREDIRS => 10,
