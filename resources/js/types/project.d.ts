@@ -72,11 +72,11 @@ export interface IProjectEditPageProps {
     }
 }
 
-// <<<<<<< feature/create-pr
-// export interface IManagerProps {
-//     id: number
-//     email: string
-// =======
+export interface IManagerProps {
+    id: number
+    email: string
+}
+
 export interface IProjectCreatePageProps {
     project: {
         id: number
@@ -88,5 +88,5 @@ export interface IProjectCreatePageProps {
         command: string[]
         path?: string
     }
-// >>>>>>> main
+
 }
