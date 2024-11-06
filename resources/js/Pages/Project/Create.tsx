@@ -119,7 +119,7 @@ export default function Dashboard({ project }: IProjectCreatePageProps) {
                             onChange={(e) => setData('hostname', e.target.value)}
                         />
 
-                        <InputError className="mt-2" message={errors.branch} />
+                        <InputError className="mt-2" message={errors.hostname} />
                     </div>
 
                     <div>
