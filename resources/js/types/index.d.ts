@@ -1,4 +1,4 @@
-import { IProject } from './project'
+import { IManagerProps, IProject } from './project'
 
 export interface User {
     id: number
@@ -19,4 +19,6 @@ export type PageProps<T extends Record<string, unknown> = Record<string, unknown
         user: User
     }
     projects: PaginationApiResponse<IProject[]>
+    managers: IManagerProps[]
+    noManagers?: boolean
 }

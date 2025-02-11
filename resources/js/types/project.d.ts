@@ -72,6 +72,11 @@ export interface IProjectEditPageProps {
     }
 }
 
+export interface IManagerProps {
+    id: number
+    email: string
+}
+
 export interface IProjectCreatePageProps {
     project: {
         id: number
@@ -83,4 +88,5 @@ export interface IProjectCreatePageProps {
         command: string[]
         path?: string
     }
+
 }

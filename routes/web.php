@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\DeployProjectController;
 use App\Http\Controllers\BuildController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\PullRequestController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\CheckSuperuser;
@@ -23,6 +24,11 @@ Route::middleware('auth')->group(function () {
             Route::put('/{id}/update', [ProjectController::class, 'update'])->name('project.update');
         });
         Route::get('/{id}', [ProjectController::class, 'show'])->name('project.detail');
+    });
+
+    Route::prefix('pull-requests')->name('pull-request.')->group(function () {
+        Route::get('/create', [PullRequestController::class, 'create'])->name('create');
+        Route::post('/store', [PullRequestController::class, 'store'])->name('store');
     });
 
     Route::prefix('build/{projectId}')->group(function () {

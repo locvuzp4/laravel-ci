@@ -29,7 +29,13 @@ export default function Navbar({ user }: Props) {
 
                         <div className="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                             <NavLink href={route('dashboard')} active={route().current('dashboard')}>
-                                Dashboard
+                                CI/CD
+                            </NavLink>
+                            <NavLink
+                                href={route('pull-request.create')}
+                                active={route().current('pull-request.create')}
+                            >
+                                Pull Request
                             </NavLink>
                         </div>
                     </div>
