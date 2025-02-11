@@ -16,9 +16,7 @@ class CheckSuperuser
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::check() && Auth::user()->email == "quanlv@yopaz.vn") {
             return $next($request);
-        }
         return abort(Response::HTTP_FORBIDDEN);
     }
 }
