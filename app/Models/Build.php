@@ -55,7 +55,7 @@ class Build extends Model
         $message = 'Start deploy '.$this->project->name.' - #'.$this->id.$this->getPusherName($user);
 
         $this->message($message."\n");
-        $this->notifyToSlack($message);
+        // $this->notifyToSlack($message);
     }
 
     public function end(bool $status): void
@@ -69,16 +69,17 @@ class Build extends Model
         }
 
         $this->message($message);
+        \Log::info('duration: '.date('H:i:s', abs(now()->diffInSeconds($this->created_at))));
 
         $this->update([
             'status' => $status ? 'success' : 'failed',
             'finished_at' => now(),
             'output' => $this->output,
-            'duration' => abs(now()->diffInSeconds($this->created_at)),
+            'duration' => date('H:i:s', abs(now()->diffInSeconds($this->created_at))),
         ]);
 
         $this->message('Done');
-        $this->notifyToSlack($this->project->name.' - #'.$this->id.' Deploy '.$message, $color);
+        // $this->notifyToSlack($this->project->name.' - #'.$this->id.' Deploy '.$message, $color);
     }
 
     public function message($message): void
